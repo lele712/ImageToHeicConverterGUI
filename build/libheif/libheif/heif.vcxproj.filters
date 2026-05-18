@@ -1,0 +1,591 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\bitstream.cc">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\box.cc">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\error.cc">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\context.cc">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\file.cc">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\file_layout.cc">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\image\pixelimage.cc">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\image\image_description.cc">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\plugin_registry.cc">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\nclx.cc">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\security_limits.cc">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\init.cc">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\logging.cc">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\compression.cc">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\compression_brotli.cc">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\compression_zlib.cc">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\common_utils.cc">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\region.cc">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\brands.cc">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\id_creator.cc">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\text.cc">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\api\libheif\heif.cc">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\api\libheif\heif_library.cc">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\api\libheif\heif_image.cc">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\api\libheif\heif_color.cc">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\api\libheif\heif_regions.cc">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\api\libheif\heif_plugin.cc">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\api\libheif\heif_properties.cc">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\api\libheif\heif_items.cc">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\api\libheif\heif_sequences.cc">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\api\libheif\heif_tai_timestamps.cc">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\api\libheif\heif_brands.cc">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\api\libheif\heif_metadata.cc">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\api\libheif\heif_aux_images.cc">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\api\libheif\heif_entity_groups.cc">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\api\libheif\heif_security.cc">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\api\libheif\heif_encoding.cc">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\api\libheif\heif_decoding.cc">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\api\libheif\heif_image_handle.cc">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\api\libheif\heif_context.cc">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\api\libheif\heif_tiling.cc">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\api\libheif\heif_uncompressed.cc">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\api\libheif\heif_text.cc">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\codecs\decoder.cc">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\codecs\encoder.cc">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\image-items\hevc.cc">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\codecs\hevc_boxes.cc">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\codecs\hevc_dec.cc">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\codecs\hevc_enc.cc">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\image-items\avif.cc">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\codecs\avif_enc.cc">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\codecs\avif_dec.cc">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\codecs\avif_boxes.cc">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\image-items\jpeg.cc">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\codecs\jpeg_boxes.cc">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\codecs\jpeg_dec.cc">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\codecs\jpeg_enc.cc">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\image-items\jpeg2000.cc">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\codecs\jpeg2000_dec.cc">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\codecs\jpeg2000_enc.cc">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\codecs\jpeg2000_boxes.cc">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\image-items\vvc.cc">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\codecs\vvc_dec.cc">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\codecs\vvc_enc.cc">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\codecs\vvc_boxes.cc">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\image-items\avc.cc">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\codecs\avc_boxes.cc">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\codecs\avc_dec.cc">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\codecs\avc_enc.cc">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\image-items\mask_image.cc">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\image-items\image_item.cc">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\image-items\grid.cc">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\image-items\overlay.cc">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\image-items\iden.cc">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\image-items\tiled.cc">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\color-conversion\colorconversion.cc">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\color-conversion\rgb2yuv.cc">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\color-conversion\rgb2yuv_sharp.cc">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\color-conversion\yuv2rgb.cc">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\color-conversion\rgb2rgb.cc">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\color-conversion\monochrome.cc">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\color-conversion\hdr_sdr.cc">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\color-conversion\alpha.cc">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\color-conversion\chroma_sampling.cc">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\color-conversion\bayer_bilinear.cc">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\sequences\seq_boxes.cc">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\sequences\chunk.cc">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\sequences\track.cc">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\sequences\track_visual.cc">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\sequences\track_metadata.cc">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\plugins\encoder_x265.cc">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\plugins\encoder_mask.cc">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\plugins\nalu_utils.cc">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\omaf_boxes.cc">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\bitstream.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\box.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\error.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\context.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\file.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\file_layout.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\image\pixelimage.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\image\image_description.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\nclx.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\plugin_registry.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\security_limits.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\init.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\logging.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\compression.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\common_utils.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\region.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\brands.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\id_creator.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\text.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\api_structs.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\codecs\decoder.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\codecs\encoder.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\image-items\hevc.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\codecs\hevc_boxes.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\codecs\hevc_dec.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\codecs\hevc_enc.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\image-items\avif.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\codecs\avif_enc.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\codecs\avif_dec.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\codecs\avif_boxes.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\image-items\jpeg.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\codecs\jpeg_boxes.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\codecs\jpeg_dec.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\codecs\jpeg_enc.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\image-items\jpeg2000.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\codecs\jpeg2000_dec.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\codecs\jpeg2000_enc.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\codecs\jpeg2000_boxes.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\image-items\vvc.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\codecs\vvc_dec.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\codecs\vvc_enc.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\codecs\vvc_boxes.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\image-items\avc.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\codecs\avc_boxes.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\codecs\avc_dec.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\codecs\avc_enc.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\image-items\mask_image.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\image-items\image_item.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\image-items\grid.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\image-items\overlay.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\image-items\iden.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\image-items\tiled.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\color-conversion\colorconversion.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\color-conversion\rgb2yuv.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\color-conversion\rgb2yuv_sharp.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\color-conversion\yuv2rgb.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\color-conversion\rgb2rgb.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\color-conversion\monochrome.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\color-conversion\hdr_sdr.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\color-conversion\alpha.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\color-conversion\chroma_sampling.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\color-conversion\bayer_bilinear.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\sequences\seq_boxes.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\sequences\chunk.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\sequences\track.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\sequences\track_visual.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\sequences\track_metadata.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\api\libheif\heif.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\api\libheif\heif_library.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\api\libheif\heif_image.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\api\libheif\heif_color.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\api\libheif\heif_error.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\api\libheif\heif_plugin.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\api\libheif\heif_properties.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\api\libheif\heif_regions.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\api\libheif\heif_items.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\api\libheif\heif_sequences.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\api\libheif\heif_tai_timestamps.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\api\libheif\heif_brands.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\api\libheif\heif_metadata.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\api\libheif\heif_aux_images.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\api\libheif\heif_entity_groups.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\api\libheif\heif_security.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\api\libheif\heif_encoding.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\api\libheif\heif_decoding.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\api\libheif\heif_image_handle.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\api\libheif\heif_context.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\api\libheif\heif_tiling.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\api\libheif\heif_uncompressed.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\api\libheif\heif_uncompressed_types.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\api\libheif\heif_text.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\api\libheif\heif_cxx.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\build\libheif\libheif\heif_version.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\plugins\encoder_x265.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\plugins\encoder_mask.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\plugins\nalu_utils.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\omaf_boxes.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <CustomBuild Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\CMakeLists.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="Header Files">
+      <UniqueIdentifier>{F182EBFD-C489-331C-A2A6-2685C4D30828}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files">
+      <UniqueIdentifier>{9F7D6A7E-9405-3AE6-BF77-E62BF5F2C378}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>

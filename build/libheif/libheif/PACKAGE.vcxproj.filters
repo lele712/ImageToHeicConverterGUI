@@ -1,0 +1,13 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <CustomBuild Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\build\libheif\CMakeFiles\f27711d770dbf697f655a0153be351a5\PACKAGE_force.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="CMake Rules">
+      <UniqueIdentifier>{C531E921-E797-3247-84B1-46A5E0071292}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>

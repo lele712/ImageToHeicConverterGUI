@@ -1,0 +1,14 @@
+G:/VisualStudioProjects/ImageToHeicConverterGUI/build/libheif/CMakeFiles/PACKAGE.dir
+G:/VisualStudioProjects/ImageToHeicConverterGUI/build/libheif/CMakeFiles/INSTALL.dir
+G:/VisualStudioProjects/ImageToHeicConverterGUI/build/libheif/CMakeFiles/ALL_BUILD.dir
+G:/VisualStudioProjects/ImageToHeicConverterGUI/build/libheif/CMakeFiles/ZERO_CHECK.dir
+G:/VisualStudioProjects/ImageToHeicConverterGUI/build/libheif/heifio/CMakeFiles/heifio.dir
+G:/VisualStudioProjects/ImageToHeicConverterGUI/build/libheif/heifio/CMakeFiles/PACKAGE.dir
+G:/VisualStudioProjects/ImageToHeicConverterGUI/build/libheif/heifio/CMakeFiles/INSTALL.dir
+G:/VisualStudioProjects/ImageToHeicConverterGUI/build/libheif/libheif/CMakeFiles/heif.dir
+G:/VisualStudioProjects/ImageToHeicConverterGUI/build/libheif/libheif/CMakeFiles/PACKAGE.dir
+G:/VisualStudioProjects/ImageToHeicConverterGUI/build/libheif/libheif/CMakeFiles/INSTALL.dir
+G:/VisualStudioProjects/ImageToHeicConverterGUI/build/libheif/libheif/plugins/CMakeFiles/PACKAGE.dir
+G:/VisualStudioProjects/ImageToHeicConverterGUI/build/libheif/libheif/plugins/CMakeFiles/INSTALL.dir
+G:/VisualStudioProjects/ImageToHeicConverterGUI/build/libheif/gnome/CMakeFiles/PACKAGE.dir
+G:/VisualStudioProjects/ImageToHeicConverterGUI/build/libheif/gnome/CMakeFiles/INSTALL.dir

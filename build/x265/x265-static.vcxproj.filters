@@ -1,0 +1,292 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <CustomBuild Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\build\x265\CMakeFiles\f1161f4e919ddbde57f4d0f26d863b29\pixel-a.asm.obj.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\build\x265\CMakeFiles\f1161f4e919ddbde57f4d0f26d863b29\const-a.asm.obj.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\build\x265\CMakeFiles\f1161f4e919ddbde57f4d0f26d863b29\cpu-a.asm.obj.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\build\x265\CMakeFiles\f1161f4e919ddbde57f4d0f26d863b29\ssd-a.asm.obj.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\build\x265\CMakeFiles\f1161f4e919ddbde57f4d0f26d863b29\mc-a.asm.obj.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\build\x265\CMakeFiles\f1161f4e919ddbde57f4d0f26d863b29\mc-a2.asm.obj.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\build\x265\CMakeFiles\f1161f4e919ddbde57f4d0f26d863b29\pixel-util8.asm.obj.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\build\x265\CMakeFiles\f1161f4e919ddbde57f4d0f26d863b29\blockcopy8.asm.obj.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\build\x265\CMakeFiles\f1161f4e919ddbde57f4d0f26d863b29\pixeladd8.asm.obj.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\build\x265\CMakeFiles\f1161f4e919ddbde57f4d0f26d863b29\dct8.asm.obj.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\build\x265\CMakeFiles\f1161f4e919ddbde57f4d0f26d863b29\seaintegral.asm.obj.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\build\x265\CMakeFiles\f1161f4e919ddbde57f4d0f26d863b29\sad-a.asm.obj.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\build\x265\CMakeFiles\f1161f4e919ddbde57f4d0f26d863b29\intrapred8.asm.obj.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\build\x265\CMakeFiles\f1161f4e919ddbde57f4d0f26d863b29\intrapred8_allangs.asm.obj.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\build\x265\CMakeFiles\f1161f4e919ddbde57f4d0f26d863b29\v4-ipfilter8.asm.obj.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\build\x265\CMakeFiles\f1161f4e919ddbde57f4d0f26d863b29\h-ipfilter8.asm.obj.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\build\x265\CMakeFiles\f1161f4e919ddbde57f4d0f26d863b29\ipfilter8.asm.obj.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\build\x265\CMakeFiles\f1161f4e919ddbde57f4d0f26d863b29\loopfilter.asm.obj.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\x265\source\CMakeLists.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <Object Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\build\x265\encoder\encoder.dir\$(Configuration)\analysis.obj">
+      <Filter>Object Libraries</Filter>
+    </Object>
+    <Object Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\build\x265\encoder\encoder.dir\$(Configuration)\search.obj">
+      <Filter>Object Libraries</Filter>
+    </Object>
+    <Object Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\build\x265\encoder\encoder.dir\$(Configuration)\bitcost.obj">
+      <Filter>Object Libraries</Filter>
+    </Object>
+    <Object Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\build\x265\encoder\encoder.dir\$(Configuration)\motion.obj">
+      <Filter>Object Libraries</Filter>
+    </Object>
+    <Object Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\build\x265\encoder\encoder.dir\$(Configuration)\slicetype.obj">
+      <Filter>Object Libraries</Filter>
+    </Object>
+    <Object Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\build\x265\encoder\encoder.dir\$(Configuration)\frameencoder.obj">
+      <Filter>Object Libraries</Filter>
+    </Object>
+    <Object Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\build\x265\encoder\encoder.dir\$(Configuration)\framefilter.obj">
+      <Filter>Object Libraries</Filter>
+    </Object>
+    <Object Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\build\x265\encoder\encoder.dir\$(Configuration)\level.obj">
+      <Filter>Object Libraries</Filter>
+    </Object>
+    <Object Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\build\x265\encoder\encoder.dir\$(Configuration)\nal.obj">
+      <Filter>Object Libraries</Filter>
+    </Object>
+    <Object Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\build\x265\encoder\encoder.dir\$(Configuration)\sei.obj">
+      <Filter>Object Libraries</Filter>
+    </Object>
+    <Object Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\build\x265\encoder\encoder.dir\$(Configuration)\sao.obj">
+      <Filter>Object Libraries</Filter>
+    </Object>
+    <Object Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\build\x265\encoder\encoder.dir\$(Configuration)\entropy.obj">
+      <Filter>Object Libraries</Filter>
+    </Object>
+    <Object Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\build\x265\encoder\encoder.dir\$(Configuration)\dpb.obj">
+      <Filter>Object Libraries</Filter>
+    </Object>
+    <Object Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\build\x265\encoder\encoder.dir\$(Configuration)\ratecontrol.obj">
+      <Filter>Object Libraries</Filter>
+    </Object>
+    <Object Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\build\x265\encoder\encoder.dir\$(Configuration)\reference.obj">
+      <Filter>Object Libraries</Filter>
+    </Object>
+    <Object Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\build\x265\encoder\encoder.dir\$(Configuration)\encoder.obj">
+      <Filter>Object Libraries</Filter>
+    </Object>
+    <Object Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\build\x265\encoder\encoder.dir\$(Configuration)\api.obj">
+      <Filter>Object Libraries</Filter>
+    </Object>
+    <Object Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\build\x265\encoder\encoder.dir\$(Configuration)\weightPrediction.obj">
+      <Filter>Object Libraries</Filter>
+    </Object>
+    <Object Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\build\x265\common\common.dir\$(Configuration)\asm-primitives.obj">
+      <Filter>Object Libraries</Filter>
+    </Object>
+    <Object Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\build\x265\common\common.dir\$(Configuration)\vec-primitives.obj">
+      <Filter>Object Libraries</Filter>
+    </Object>
+    <Object Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\build\x265\common\common.dir\$(Configuration)\dct-sse3.obj">
+      <Filter>Object Libraries</Filter>
+    </Object>
+    <Object Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\build\x265\common\common.dir\$(Configuration)\dct-ssse3.obj">
+      <Filter>Object Libraries</Filter>
+    </Object>
+    <Object Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\build\x265\common\common.dir\$(Configuration)\dct-sse41.obj">
+      <Filter>Object Libraries</Filter>
+    </Object>
+    <Object Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\build\x265\common\common.dir\$(Configuration)\winxp.obj">
+      <Filter>Object Libraries</Filter>
+    </Object>
+    <Object Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\build\x265\common\common.dir\$(Configuration)\primitives.obj">
+      <Filter>Object Libraries</Filter>
+    </Object>
+    <Object Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\build\x265\common\common.dir\$(Configuration)\pixel.obj">
+      <Filter>Object Libraries</Filter>
+    </Object>
+    <Object Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\build\x265\common\common.dir\$(Configuration)\dct.obj">
+      <Filter>Object Libraries</Filter>
+    </Object>
+    <Object Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\build\x265\common\common.dir\$(Configuration)\lowpassdct.obj">
+      <Filter>Object Libraries</Filter>
+    </Object>
+    <Object Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\build\x265\common\common.dir\$(Configuration)\ipfilter.obj">
+      <Filter>Object Libraries</Filter>
+    </Object>
+    <Object Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\build\x265\common\common.dir\$(Configuration)\intrapred.obj">
+      <Filter>Object Libraries</Filter>
+    </Object>
+    <Object Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\build\x265\common\common.dir\$(Configuration)\loopfilter.obj">
+      <Filter>Object Libraries</Filter>
+    </Object>
+    <Object Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\build\x265\common\common.dir\$(Configuration)\constants.obj">
+      <Filter>Object Libraries</Filter>
+    </Object>
+    <Object Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\build\x265\common\common.dir\$(Configuration)\cpu.obj">
+      <Filter>Object Libraries</Filter>
+    </Object>
+    <Object Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\build\x265\common\common.dir\$(Configuration)\version.obj">
+      <Filter>Object Libraries</Filter>
+    </Object>
+    <Object Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\build\x265\common\common.dir\$(Configuration)\threading.obj">
+      <Filter>Object Libraries</Filter>
+    </Object>
+    <Object Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\build\x265\common\common.dir\$(Configuration)\threadpool.obj">
+      <Filter>Object Libraries</Filter>
+    </Object>
+    <Object Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\build\x265\common\common.dir\$(Configuration)\wavefront.obj">
+      <Filter>Object Libraries</Filter>
+    </Object>
+    <Object Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\build\x265\common\common.dir\$(Configuration)\md5.obj">
+      <Filter>Object Libraries</Filter>
+    </Object>
+    <Object Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\build\x265\common\common.dir\$(Configuration)\bitstream.obj">
+      <Filter>Object Libraries</Filter>
+    </Object>
+    <Object Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\build\x265\common\common.dir\$(Configuration)\yuv.obj">
+      <Filter>Object Libraries</Filter>
+    </Object>
+    <Object Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\build\x265\common\common.dir\$(Configuration)\shortyuv.obj">
+      <Filter>Object Libraries</Filter>
+    </Object>
+    <Object Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\build\x265\common\common.dir\$(Configuration)\picyuv.obj">
+      <Filter>Object Libraries</Filter>
+    </Object>
+    <Object Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\build\x265\common\common.dir\$(Configuration)\common.obj">
+      <Filter>Object Libraries</Filter>
+    </Object>
+    <Object Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\build\x265\common\common.dir\$(Configuration)\param.obj">
+      <Filter>Object Libraries</Filter>
+    </Object>
+    <Object Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\build\x265\common\common.dir\$(Configuration)\frame.obj">
+      <Filter>Object Libraries</Filter>
+    </Object>
+    <Object Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\build\x265\common\common.dir\$(Configuration)\framedata.obj">
+      <Filter>Object Libraries</Filter>
+    </Object>
+    <Object Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\build\x265\common\common.dir\$(Configuration)\cudata.obj">
+      <Filter>Object Libraries</Filter>
+    </Object>
+    <Object Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\build\x265\common\common.dir\$(Configuration)\slice.obj">
+      <Filter>Object Libraries</Filter>
+    </Object>
+    <Object Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\build\x265\common\common.dir\$(Configuration)\lowres.obj">
+      <Filter>Object Libraries</Filter>
+    </Object>
+    <Object Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\build\x265\common\common.dir\$(Configuration)\piclist.obj">
+      <Filter>Object Libraries</Filter>
+    </Object>
+    <Object Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\build\x265\common\common.dir\$(Configuration)\predict.obj">
+      <Filter>Object Libraries</Filter>
+    </Object>
+    <Object Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\build\x265\common\common.dir\$(Configuration)\scalinglist.obj">
+      <Filter>Object Libraries</Filter>
+    </Object>
+    <Object Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\build\x265\common\common.dir\$(Configuration)\quant.obj">
+      <Filter>Object Libraries</Filter>
+    </Object>
+    <Object Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\build\x265\common\common.dir\$(Configuration)\deblock.obj">
+      <Filter>Object Libraries</Filter>
+    </Object>
+    <Object Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\build\x265\common\common.dir\$(Configuration)\scaler.obj">
+      <Filter>Object Libraries</Filter>
+    </Object>
+    <Object Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\build\x265\pixel-a.asm.obj">
+      <Filter>Object Files</Filter>
+    </Object>
+    <Object Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\build\x265\const-a.asm.obj">
+      <Filter>Object Files</Filter>
+    </Object>
+    <Object Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\build\x265\cpu-a.asm.obj">
+      <Filter>Object Files</Filter>
+    </Object>
+    <Object Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\build\x265\ssd-a.asm.obj">
+      <Filter>Object Files</Filter>
+    </Object>
+    <Object Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\build\x265\mc-a.asm.obj">
+      <Filter>Object Files</Filter>
+    </Object>
+    <Object Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\build\x265\mc-a2.asm.obj">
+      <Filter>Object Files</Filter>
+    </Object>
+    <Object Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\build\x265\pixel-util8.asm.obj">
+      <Filter>Object Files</Filter>
+    </Object>
+    <Object Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\build\x265\blockcopy8.asm.obj">
+      <Filter>Object Files</Filter>
+    </Object>
+    <Object Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\build\x265\pixeladd8.asm.obj">
+      <Filter>Object Files</Filter>
+    </Object>
+    <Object Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\build\x265\dct8.asm.obj">
+      <Filter>Object Files</Filter>
+    </Object>
+    <Object Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\build\x265\seaintegral.asm.obj">
+      <Filter>Object Files</Filter>
+    </Object>
+    <Object Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\build\x265\sad-a.asm.obj">
+      <Filter>Object Files</Filter>
+    </Object>
+    <Object Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\build\x265\intrapred8.asm.obj">
+      <Filter>Object Files</Filter>
+    </Object>
+    <Object Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\build\x265\intrapred8_allangs.asm.obj">
+      <Filter>Object Files</Filter>
+    </Object>
+    <Object Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\build\x265\v4-ipfilter8.asm.obj">
+      <Filter>Object Files</Filter>
+    </Object>
+    <Object Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\build\x265\h-ipfilter8.asm.obj">
+      <Filter>Object Files</Filter>
+    </Object>
+    <Object Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\build\x265\ipfilter8.asm.obj">
+      <Filter>Object Files</Filter>
+    </Object>
+    <Object Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\build\x265\loopfilter.asm.obj">
+      <Filter>Object Files</Filter>
+    </Object>
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="CMake Rules">
+      <UniqueIdentifier>{C756726D-E909-35ED-A6B3-192E3FC56E87}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Object Files">
+      <UniqueIdentifier>{F1262729-B029-3B00-B0A8-90D61B978C1A}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Object Libraries">
+      <UniqueIdentifier>{9B74F3AC-A0B3-3488-B360-05AE95D0DE9E}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>

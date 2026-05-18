@@ -1,0 +1,15 @@
+prefix=G:/VisualStudioProjects/ImageToHeicConverterGUI/thirdparty
+exec_prefix=${prefix}
+libdir=${exec_prefix}/lib
+includedir=${prefix}/include
+
+Name: libheif
+Description: HEIF image codec.
+URL: https://github.com/strukturag/libheif
+Version: 1.21.2
+Requires:
+Requires.private: x265
+Libs: -L${libdir} -lheif
+Libs.private: -lstdc++
+Cflags: -I${includedir}
+Cflags.private: -DLIBHEIF_STATIC_BUILD -DHEIF_WITH_OMAF=1

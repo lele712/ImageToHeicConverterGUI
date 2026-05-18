@@ -1,0 +1,10 @@
+G:/VisualStudioProjects/ImageToHeicConverterGUI/build/x265/CMakeFiles/x265-static.dir
+G:/VisualStudioProjects/ImageToHeicConverterGUI/build/x265/CMakeFiles/uninstall.dir
+G:/VisualStudioProjects/ImageToHeicConverterGUI/build/x265/CMakeFiles/cli.dir
+G:/VisualStudioProjects/ImageToHeicConverterGUI/build/x265/CMakeFiles/INSTALL.dir
+G:/VisualStudioProjects/ImageToHeicConverterGUI/build/x265/CMakeFiles/ALL_BUILD.dir
+G:/VisualStudioProjects/ImageToHeicConverterGUI/build/x265/CMakeFiles/ZERO_CHECK.dir
+G:/VisualStudioProjects/ImageToHeicConverterGUI/build/x265/encoder/CMakeFiles/encoder.dir
+G:/VisualStudioProjects/ImageToHeicConverterGUI/build/x265/encoder/CMakeFiles/INSTALL.dir
+G:/VisualStudioProjects/ImageToHeicConverterGUI/build/x265/common/CMakeFiles/common.dir
+G:/VisualStudioProjects/ImageToHeicConverterGUI/build/x265/common/CMakeFiles/INSTALL.dir

@@ -1,0 +1,432 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <PreferredToolArchitecture>x64</PreferredToolArchitecture>
+  </PropertyGroup>
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="MinSizeRel|x64">
+      <Configuration>MinSizeRel</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="RelWithDebInfo|x64">
+      <Configuration>RelWithDebInfo</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{CD6470D5-8C6F-3B46-A7DA-C171506AB1A4}</ProjectGuid>
+    <Keyword>Win32Proj</Keyword>
+    <WindowsTargetPlatformVersion>10.0.26100.0</WindowsTargetPlatformVersion>
+    <Platform>x64</Platform>
+    <ProjectName>common</ProjectName>
+    <VCProjectUpgraderObjectName>NoUpgrade</VCProjectUpgraderObjectName>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <CharacterSet>MultiByte</CharacterSet>
+    <PlatformToolset>v143</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <CharacterSet>MultiByte</CharacterSet>
+    <PlatformToolset>v143</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <CharacterSet>MultiByte</CharacterSet>
+    <PlatformToolset>v143</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <CharacterSet>MultiByte</CharacterSet>
+    <PlatformToolset>v143</PlatformToolset>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+    <Import Project="G:\VisualStudioProjects\ImageToHeicConverterGUI\build\x265\common\common.dir\nasm.props" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup>
+    <_ProjectFileVersion>10.0.20506.1</_ProjectFileVersion>
+    <OutDir Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">common.dir\Debug\</OutDir>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">common.dir\Debug\</IntDir>
+    <TargetName Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">common</TargetName>
+    <TargetExt Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">.lib</TargetExt>
+    <OutDir Condition="'$(Configuration)|$(Platform)'=='Release|x64'">common.dir\Release\</OutDir>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='Release|x64'">common.dir\Release\</IntDir>
+    <TargetName Condition="'$(Configuration)|$(Platform)'=='Release|x64'">common</TargetName>
+    <TargetExt Condition="'$(Configuration)|$(Platform)'=='Release|x64'">.lib</TargetExt>
+    <OutDir Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">common.dir\MinSizeRel\</OutDir>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">common.dir\MinSizeRel\</IntDir>
+    <TargetName Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">common</TargetName>
+    <TargetExt Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">.lib</TargetExt>
+    <OutDir Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">common.dir\RelWithDebInfo\</OutDir>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">common.dir\RelWithDebInfo\</IntDir>
+    <TargetName Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">common</TargetName>
+    <TargetExt Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">.lib</TargetExt>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <AdditionalIncludeDirectories>G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\x265\source\.;G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\x265\source\common;G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\x265\source\encoder;G:\VisualStudioProjects\ImageToHeicConverterGUI\build\x265;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalOptions>%(AdditionalOptions) /utf-8</AdditionalOptions>
+      <AssemblerListingLocation>$(IntDir)</AssemblerListingLocation>
+      <BasicRuntimeChecks>EnableFastChecks</BasicRuntimeChecks>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <ExceptionHandling>
+      </ExceptionHandling>
+      <InlineFunctionExpansion>AnySuitable</InlineFunctionExpansion>
+      <MinimalRebuild></MinimalRebuild>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <Optimization>Disabled</Optimization>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <RuntimeLibrary>MultiThreadedDebugDLL</RuntimeLibrary>
+      <SupportJustMyCode></SupportJustMyCode>
+      <UseFullPaths>false</UseFullPaths>
+      <WarningLevel>Level4</WarningLevel>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);X265_ARCH_X86=1;X86_64=1;_CRT_SECURE_NO_WARNINGS;HAVE_INT_TYPES_H=1;HIGH_BIT_DEPTH=0;X265_DEPTH=8;EXPORT_C_API=1;X265_NS=x265;_WIN32_WINNT=_WIN32_WINNT_WIN7;CMAKE_INTDIR="Debug"</PreprocessorDefinitions>
+      <ObjectFileName>$(IntDir)</ObjectFileName>
+      <ScanSourceForModuleDependencies>false</ScanSourceForModuleDependencies>
+    </ClCompile>
+    <ResourceCompile>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_DEBUG;X265_ARCH_X86=1;X86_64=1;_CRT_SECURE_NO_WARNINGS;HAVE_INT_TYPES_H=1;HIGH_BIT_DEPTH=0;X265_DEPTH=8;EXPORT_C_API=1;X265_NS=x265;_WIN32_WINNT=_WIN32_WINNT_WIN7;CMAKE_INTDIR=\"Debug\"</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\x265\source\.;G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\x265\source\common;G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\x265\source\encoder;G:\VisualStudioProjects\ImageToHeicConverterGUI\build\x265;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ResourceCompile>
+    <NASM>
+      <IncludePaths>G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\x265\source\.\;G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\x265\source\common\;G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\x265\source\encoder\;G:\VisualStudioProjects\ImageToHeicConverterGUI\build\x265\;%(IncludePaths)</IncludePaths>
+      <AdditionalOptions>-f</AdditionalOptions>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);X265_ARCH_X86=1;X86_64=1;_CRT_SECURE_NO_WARNINGS;HAVE_INT_TYPES_H=1;HIGH_BIT_DEPTH=0;X265_DEPTH=8;EXPORT_C_API=1;X265_NS=x265;_WIN32_WINNT=_WIN32_WINNT_WIN7;CMAKE_INTDIR="Debug"</PreprocessorDefinitions>
+    </NASM>
+    <Midl>
+      <AdditionalIncludeDirectories>G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\x265\source\.;G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\x265\source\common;G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\x265\source\encoder;G:\VisualStudioProjects\ImageToHeicConverterGUI\build\x265;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <OutputDirectory>$(ProjectDir)/$(IntDir)</OutputDirectory>
+      <HeaderFileName>%(Filename).h</HeaderFileName>
+      <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
+      <InterfaceIdentifierFileName>%(Filename)_i.c</InterfaceIdentifierFileName>
+      <ProxyFileName>%(Filename)_p.c</ProxyFileName>
+    </Midl>
+    <Lib>
+      <AdditionalOptions>%(AdditionalOptions) /machine:x64</AdditionalOptions>
+    </Lib>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <AdditionalIncludeDirectories>G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\x265\source\.;G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\x265\source\common;G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\x265\source\encoder;G:\VisualStudioProjects\ImageToHeicConverterGUI\build\x265;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalOptions>%(AdditionalOptions) /utf-8</AdditionalOptions>
+      <AssemblerListingLocation>$(IntDir)</AssemblerListingLocation>
+      <BasicRuntimeChecks>Default</BasicRuntimeChecks>
+      <ExceptionHandling>
+      </ExceptionHandling>
+      <InlineFunctionExpansion>AnySuitable</InlineFunctionExpansion>
+      <MinimalRebuild></MinimalRebuild>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <Optimization>MaxSpeed</Optimization>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+      <SupportJustMyCode></SupportJustMyCode>
+      <UseFullPaths>false</UseFullPaths>
+      <WarningLevel>Level4</WarningLevel>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);NDEBUG;X265_ARCH_X86=1;X86_64=1;_CRT_SECURE_NO_WARNINGS;HAVE_INT_TYPES_H=1;HIGH_BIT_DEPTH=0;X265_DEPTH=8;EXPORT_C_API=1;X265_NS=x265;_WIN32_WINNT=_WIN32_WINNT_WIN7;CMAKE_INTDIR="Release"</PreprocessorDefinitions>
+      <ObjectFileName>$(IntDir)</ObjectFileName>
+      <DebugInformationFormat>
+      </DebugInformationFormat>
+      <ScanSourceForModuleDependencies>false</ScanSourceForModuleDependencies>
+    </ClCompile>
+    <ResourceCompile>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;NDEBUG;X265_ARCH_X86=1;X86_64=1;_CRT_SECURE_NO_WARNINGS;HAVE_INT_TYPES_H=1;HIGH_BIT_DEPTH=0;X265_DEPTH=8;EXPORT_C_API=1;X265_NS=x265;_WIN32_WINNT=_WIN32_WINNT_WIN7;CMAKE_INTDIR=\"Release\"</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\x265\source\.;G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\x265\source\common;G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\x265\source\encoder;G:\VisualStudioProjects\ImageToHeicConverterGUI\build\x265;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ResourceCompile>
+    <NASM>
+      <IncludePaths>G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\x265\source\.\;G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\x265\source\common\;G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\x265\source\encoder\;G:\VisualStudioProjects\ImageToHeicConverterGUI\build\x265\;%(IncludePaths)</IncludePaths>
+      <AdditionalOptions>-f</AdditionalOptions>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);NDEBUG;X265_ARCH_X86=1;X86_64=1;_CRT_SECURE_NO_WARNINGS;HAVE_INT_TYPES_H=1;HIGH_BIT_DEPTH=0;X265_DEPTH=8;EXPORT_C_API=1;X265_NS=x265;_WIN32_WINNT=_WIN32_WINNT_WIN7;CMAKE_INTDIR="Release"</PreprocessorDefinitions>
+    </NASM>
+    <Midl>
+      <AdditionalIncludeDirectories>G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\x265\source\.;G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\x265\source\common;G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\x265\source\encoder;G:\VisualStudioProjects\ImageToHeicConverterGUI\build\x265;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <OutputDirectory>$(ProjectDir)/$(IntDir)</OutputDirectory>
+      <HeaderFileName>%(Filename).h</HeaderFileName>
+      <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
+      <InterfaceIdentifierFileName>%(Filename)_i.c</InterfaceIdentifierFileName>
+      <ProxyFileName>%(Filename)_p.c</ProxyFileName>
+    </Midl>
+    <Lib>
+      <AdditionalOptions>%(AdditionalOptions) /machine:x64</AdditionalOptions>
+    </Lib>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">
+    <ClCompile>
+      <AdditionalIncludeDirectories>G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\x265\source\.;G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\x265\source\common;G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\x265\source\encoder;G:\VisualStudioProjects\ImageToHeicConverterGUI\build\x265;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalOptions>%(AdditionalOptions) /utf-8</AdditionalOptions>
+      <AssemblerListingLocation>$(IntDir)</AssemblerListingLocation>
+      <BasicRuntimeChecks>Default</BasicRuntimeChecks>
+      <ExceptionHandling>
+      </ExceptionHandling>
+      <InlineFunctionExpansion>AnySuitable</InlineFunctionExpansion>
+      <MinimalRebuild></MinimalRebuild>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <Optimization>MinSpace</Optimization>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
+      <SupportJustMyCode></SupportJustMyCode>
+      <UseFullPaths>false</UseFullPaths>
+      <WarningLevel>Level4</WarningLevel>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);NDEBUG;X265_ARCH_X86=1;X86_64=1;_CRT_SECURE_NO_WARNINGS;HAVE_INT_TYPES_H=1;HIGH_BIT_DEPTH=0;X265_DEPTH=8;EXPORT_C_API=1;X265_NS=x265;_WIN32_WINNT=_WIN32_WINNT_WIN7;CMAKE_INTDIR="MinSizeRel"</PreprocessorDefinitions>
+      <ObjectFileName>$(IntDir)</ObjectFileName>
+      <DebugInformationFormat>
+      </DebugInformationFormat>
+      <ScanSourceForModuleDependencies>false</ScanSourceForModuleDependencies>
+    </ClCompile>
+    <ResourceCompile>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;NDEBUG;X265_ARCH_X86=1;X86_64=1;_CRT_SECURE_NO_WARNINGS;HAVE_INT_TYPES_H=1;HIGH_BIT_DEPTH=0;X265_DEPTH=8;EXPORT_C_API=1;X265_NS=x265;_WIN32_WINNT=_WIN32_WINNT_WIN7;CMAKE_INTDIR=\"MinSizeRel\"</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\x265\source\.;G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\x265\source\common;G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\x265\source\encoder;G:\VisualStudioProjects\ImageToHeicConverterGUI\build\x265;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ResourceCompile>
+    <NASM>
+      <IncludePaths>G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\x265\source\.\;G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\x265\source\common\;G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\x265\source\encoder\;G:\VisualStudioProjects\ImageToHeicConverterGUI\build\x265\;%(IncludePaths)</IncludePaths>
+      <AdditionalOptions>-f</AdditionalOptions>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);NDEBUG;X265_ARCH_X86=1;X86_64=1;_CRT_SECURE_NO_WARNINGS;HAVE_INT_TYPES_H=1;HIGH_BIT_DEPTH=0;X265_DEPTH=8;EXPORT_C_API=1;X265_NS=x265;_WIN32_WINNT=_WIN32_WINNT_WIN7;CMAKE_INTDIR="MinSizeRel"</PreprocessorDefinitions>
+    </NASM>
+    <Midl>
+      <AdditionalIncludeDirectories>G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\x265\source\.;G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\x265\source\common;G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\x265\source\encoder;G:\VisualStudioProjects\ImageToHeicConverterGUI\build\x265;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <OutputDirectory>$(ProjectDir)/$(IntDir)</OutputDirectory>
+      <HeaderFileName>%(Filename).h</HeaderFileName>
+      <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
+      <InterfaceIdentifierFileName>%(Filename)_i.c</InterfaceIdentifierFileName>
+      <ProxyFileName>%(Filename)_p.c</ProxyFileName>
+    </Midl>
+    <Lib>
+      <AdditionalOptions>%(AdditionalOptions) /machine:x64</AdditionalOptions>
+    </Lib>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">
+    <ClCompile>
+      <AdditionalIncludeDirectories>G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\x265\source\.;G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\x265\source\common;G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\x265\source\encoder;G:\VisualStudioProjects\ImageToHeicConverterGUI\build\x265;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalOptions>%(AdditionalOptions) /utf-8</AdditionalOptions>
+      <AssemblerListingLocation>$(IntDir)</AssemblerListingLocation>
+      <BasicRuntimeChecks>Default</BasicRuntimeChecks>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <ExceptionHandling>
+      </ExceptionHandling>
+      <InlineFunctionExpansion>AnySuitable</InlineFunctionExpansion>
+      <MinimalRebuild></MinimalRebuild>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <Optimization>MaxSpeed</Optimization>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
+      <SupportJustMyCode></SupportJustMyCode>
+      <UseFullPaths>false</UseFullPaths>
+      <WarningLevel>Level4</WarningLevel>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);NDEBUG;X265_ARCH_X86=1;X86_64=1;_CRT_SECURE_NO_WARNINGS;HAVE_INT_TYPES_H=1;HIGH_BIT_DEPTH=0;X265_DEPTH=8;EXPORT_C_API=1;X265_NS=x265;_WIN32_WINNT=_WIN32_WINNT_WIN7;CMAKE_INTDIR="RelWithDebInfo"</PreprocessorDefinitions>
+      <ObjectFileName>$(IntDir)</ObjectFileName>
+      <ScanSourceForModuleDependencies>false</ScanSourceForModuleDependencies>
+    </ClCompile>
+    <ResourceCompile>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;NDEBUG;X265_ARCH_X86=1;X86_64=1;_CRT_SECURE_NO_WARNINGS;HAVE_INT_TYPES_H=1;HIGH_BIT_DEPTH=0;X265_DEPTH=8;EXPORT_C_API=1;X265_NS=x265;_WIN32_WINNT=_WIN32_WINNT_WIN7;CMAKE_INTDIR=\"RelWithDebInfo\"</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\x265\source\.;G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\x265\source\common;G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\x265\source\encoder;G:\VisualStudioProjects\ImageToHeicConverterGUI\build\x265;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ResourceCompile>
+    <NASM>
+      <IncludePaths>G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\x265\source\.\;G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\x265\source\common\;G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\x265\source\encoder\;G:\VisualStudioProjects\ImageToHeicConverterGUI\build\x265\;%(IncludePaths)</IncludePaths>
+      <AdditionalOptions>-f</AdditionalOptions>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);NDEBUG;X265_ARCH_X86=1;X86_64=1;_CRT_SECURE_NO_WARNINGS;HAVE_INT_TYPES_H=1;HIGH_BIT_DEPTH=0;X265_DEPTH=8;EXPORT_C_API=1;X265_NS=x265;_WIN32_WINNT=_WIN32_WINNT_WIN7;CMAKE_INTDIR="RelWithDebInfo"</PreprocessorDefinitions>
+    </NASM>
+    <Midl>
+      <AdditionalIncludeDirectories>G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\x265\source\.;G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\x265\source\common;G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\x265\source\encoder;G:\VisualStudioProjects\ImageToHeicConverterGUI\build\x265;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <OutputDirectory>$(ProjectDir)/$(IntDir)</OutputDirectory>
+      <HeaderFileName>%(Filename).h</HeaderFileName>
+      <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
+      <InterfaceIdentifierFileName>%(Filename)_i.c</InterfaceIdentifierFileName>
+      <ProxyFileName>%(Filename)_p.c</ProxyFileName>
+    </Midl>
+    <Lib>
+      <AdditionalOptions>%(AdditionalOptions) /machine:x64</AdditionalOptions>
+    </Lib>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <CustomBuild Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\x265\source\common\CMakeLists.txt">
+      <UseUtf8Encoding>Always</UseUtf8Encoding>
+      <Message Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Building Custom Rule G:/VisualStudioProjects/ImageToHeicConverterGUI/extern/x265/source/common/CMakeLists.txt</Message>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">setlocal
+"C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin\cmake.exe" -SG:/VisualStudioProjects/ImageToHeicConverterGUI/extern/x265/source -BG:/VisualStudioProjects/ImageToHeicConverterGUI/build/x265 --check-stamp-file G:/VisualStudioProjects/ImageToHeicConverterGUI/build/x265/common/CMakeFiles/generate.stamp
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd</Command>
+      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-3.31\Modules\CMakeASMCompiler.cmake.in;C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-3.31\Modules\CMakeASMInformation.cmake;C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-3.31\Modules\CMakeCompilerIdDetection.cmake;C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-3.31\Modules\CMakeDetermineASMCompiler.cmake;C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-3.31\Modules\CMakeDetermineCompiler.cmake;C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-3.31\Modules\CMakeDetermineCompilerId.cmake;C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-3.31\Modules\CMakeFindBinUtils.cmake;C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-3.31\Modules\CMakeTestASMCompiler.cmake;C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-3.31\Modules\Internal\CMakeASMLinkerInformation.cmake;C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-3.31\Modules\Internal\CMakeASM_NASMLinkerInformation.cmake;C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-3.31\Templates\MSBuild\nasm.props.in;G:\VisualStudioProjects\ImageToHeicConverterGUI\build\x265\CMakeFiles\3.31.6-msvc6\CMakeASM_NASMCompiler.cmake;G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\x265\source\cmake\CMakeASM_NASMInformation.cmake;G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\x265\source\cmake\CMakeDetermineASM_NASMCompiler.cmake;G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\x265\source\cmake\CMakeTestASM_NASMCompiler.cmake;%(AdditionalInputs)</AdditionalInputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">G:\VisualStudioProjects\ImageToHeicConverterGUI\build\x265\common\CMakeFiles\generate.stamp</Outputs>
+      <LinkObjects Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">false</LinkObjects>
+      <Message Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Building Custom Rule G:/VisualStudioProjects/ImageToHeicConverterGUI/extern/x265/source/common/CMakeLists.txt</Message>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Release|x64'">setlocal
+"C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin\cmake.exe" -SG:/VisualStudioProjects/ImageToHeicConverterGUI/extern/x265/source -BG:/VisualStudioProjects/ImageToHeicConverterGUI/build/x265 --check-stamp-file G:/VisualStudioProjects/ImageToHeicConverterGUI/build/x265/common/CMakeFiles/generate.stamp
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd</Command>
+      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='Release|x64'">C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-3.31\Modules\CMakeASMCompiler.cmake.in;C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-3.31\Modules\CMakeASMInformation.cmake;C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-3.31\Modules\CMakeCompilerIdDetection.cmake;C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-3.31\Modules\CMakeDetermineASMCompiler.cmake;C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-3.31\Modules\CMakeDetermineCompiler.cmake;C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-3.31\Modules\CMakeDetermineCompilerId.cmake;C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-3.31\Modules\CMakeFindBinUtils.cmake;C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-3.31\Modules\CMakeTestASMCompiler.cmake;C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-3.31\Modules\Internal\CMakeASMLinkerInformation.cmake;C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-3.31\Modules\Internal\CMakeASM_NASMLinkerInformation.cmake;C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-3.31\Templates\MSBuild\nasm.props.in;G:\VisualStudioProjects\ImageToHeicConverterGUI\build\x265\CMakeFiles\3.31.6-msvc6\CMakeASM_NASMCompiler.cmake;G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\x265\source\cmake\CMakeASM_NASMInformation.cmake;G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\x265\source\cmake\CMakeDetermineASM_NASMCompiler.cmake;G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\x265\source\cmake\CMakeTestASM_NASMCompiler.cmake;%(AdditionalInputs)</AdditionalInputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Release|x64'">G:\VisualStudioProjects\ImageToHeicConverterGUI\build\x265\common\CMakeFiles\generate.stamp</Outputs>
+      <LinkObjects Condition="'$(Configuration)|$(Platform)'=='Release|x64'">false</LinkObjects>
+      <Message Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">Building Custom Rule G:/VisualStudioProjects/ImageToHeicConverterGUI/extern/x265/source/common/CMakeLists.txt</Message>
+      <Command Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">setlocal
+"C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin\cmake.exe" -SG:/VisualStudioProjects/ImageToHeicConverterGUI/extern/x265/source -BG:/VisualStudioProjects/ImageToHeicConverterGUI/build/x265 --check-stamp-file G:/VisualStudioProjects/ImageToHeicConverterGUI/build/x265/common/CMakeFiles/generate.stamp
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd</Command>
+      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-3.31\Modules\CMakeASMCompiler.cmake.in;C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-3.31\Modules\CMakeASMInformation.cmake;C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-3.31\Modules\CMakeCompilerIdDetection.cmake;C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-3.31\Modules\CMakeDetermineASMCompiler.cmake;C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-3.31\Modules\CMakeDetermineCompiler.cmake;C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-3.31\Modules\CMakeDetermineCompilerId.cmake;C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-3.31\Modules\CMakeFindBinUtils.cmake;C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-3.31\Modules\CMakeTestASMCompiler.cmake;C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-3.31\Modules\Internal\CMakeASMLinkerInformation.cmake;C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-3.31\Modules\Internal\CMakeASM_NASMLinkerInformation.cmake;C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-3.31\Templates\MSBuild\nasm.props.in;G:\VisualStudioProjects\ImageToHeicConverterGUI\build\x265\CMakeFiles\3.31.6-msvc6\CMakeASM_NASMCompiler.cmake;G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\x265\source\cmake\CMakeASM_NASMInformation.cmake;G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\x265\source\cmake\CMakeDetermineASM_NASMCompiler.cmake;G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\x265\source\cmake\CMakeTestASM_NASMCompiler.cmake;%(AdditionalInputs)</AdditionalInputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">G:\VisualStudioProjects\ImageToHeicConverterGUI\build\x265\common\CMakeFiles\generate.stamp</Outputs>
+      <LinkObjects Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">false</LinkObjects>
+      <Message Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">Building Custom Rule G:/VisualStudioProjects/ImageToHeicConverterGUI/extern/x265/source/common/CMakeLists.txt</Message>
+      <Command Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">setlocal
+"C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin\cmake.exe" -SG:/VisualStudioProjects/ImageToHeicConverterGUI/extern/x265/source -BG:/VisualStudioProjects/ImageToHeicConverterGUI/build/x265 --check-stamp-file G:/VisualStudioProjects/ImageToHeicConverterGUI/build/x265/common/CMakeFiles/generate.stamp
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd</Command>
+      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-3.31\Modules\CMakeASMCompiler.cmake.in;C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-3.31\Modules\CMakeASMInformation.cmake;C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-3.31\Modules\CMakeCompilerIdDetection.cmake;C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-3.31\Modules\CMakeDetermineASMCompiler.cmake;C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-3.31\Modules\CMakeDetermineCompiler.cmake;C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-3.31\Modules\CMakeDetermineCompilerId.cmake;C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-3.31\Modules\CMakeFindBinUtils.cmake;C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-3.31\Modules\CMakeTestASMCompiler.cmake;C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-3.31\Modules\Internal\CMakeASMLinkerInformation.cmake;C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-3.31\Modules\Internal\CMakeASM_NASMLinkerInformation.cmake;C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-3.31\Templates\MSBuild\nasm.props.in;G:\VisualStudioProjects\ImageToHeicConverterGUI\build\x265\CMakeFiles\3.31.6-msvc6\CMakeASM_NASMCompiler.cmake;G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\x265\source\cmake\CMakeASM_NASMInformation.cmake;G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\x265\source\cmake\CMakeDetermineASM_NASMCompiler.cmake;G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\x265\source\cmake\CMakeTestASM_NASMCompiler.cmake;%(AdditionalInputs)</AdditionalInputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">G:\VisualStudioProjects\ImageToHeicConverterGUI\build\x265\common\CMakeFiles\generate.stamp</Outputs>
+      <LinkObjects Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">false</LinkObjects>
+    </CustomBuild>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\x265\source\common\x86\asm-primitives.cpp" />
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\x265\source\common\x86\pixel.h" />
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\x265\source\common\x86\mc.h" />
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\x265\source\common\x86\ipfilter8.h" />
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\x265\source\common\x86\blockcopy8.h" />
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\x265\source\common\x86\dct8.h" />
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\x265\source\common\x86\loopfilter.h" />
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\x265\source\common\x86\seaintegral.h" />
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\x265\source\common\vec\vec-primitives.cpp" />
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\x265\source\common\vec\dct-sse3.cpp">
+      <DisableSpecificWarnings Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">4100;%(DisableSpecificWarnings)</DisableSpecificWarnings>
+      <DisableSpecificWarnings Condition="'$(Configuration)|$(Platform)'=='Release|x64'">4100;%(DisableSpecificWarnings)</DisableSpecificWarnings>
+      <DisableSpecificWarnings Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">4100;%(DisableSpecificWarnings)</DisableSpecificWarnings>
+      <DisableSpecificWarnings Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">4100;%(DisableSpecificWarnings)</DisableSpecificWarnings>
+    </ClCompile>
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\x265\source\common\vec\dct-ssse3.cpp">
+      <DisableSpecificWarnings Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">4100;%(DisableSpecificWarnings)</DisableSpecificWarnings>
+      <DisableSpecificWarnings Condition="'$(Configuration)|$(Platform)'=='Release|x64'">4100;%(DisableSpecificWarnings)</DisableSpecificWarnings>
+      <DisableSpecificWarnings Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">4100;%(DisableSpecificWarnings)</DisableSpecificWarnings>
+      <DisableSpecificWarnings Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">4100;%(DisableSpecificWarnings)</DisableSpecificWarnings>
+    </ClCompile>
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\x265\source\common\vec\dct-sse41.cpp">
+      <DisableSpecificWarnings Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">4100;%(DisableSpecificWarnings)</DisableSpecificWarnings>
+      <DisableSpecificWarnings Condition="'$(Configuration)|$(Platform)'=='Release|x64'">4100;%(DisableSpecificWarnings)</DisableSpecificWarnings>
+      <DisableSpecificWarnings Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">4100;%(DisableSpecificWarnings)</DisableSpecificWarnings>
+      <DisableSpecificWarnings Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">4100;%(DisableSpecificWarnings)</DisableSpecificWarnings>
+    </ClCompile>
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\x265\source\common\winxp.h" />
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\x265\source\common\winxp.cpp" />
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\x265\source\common\primitives.cpp">
+      <PreprocessorDefinitions Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">%(PreprocessorDefinitions);ENABLE_ASSEMBLY=1</PreprocessorDefinitions>
+      <PreprocessorDefinitions Condition="'$(Configuration)|$(Platform)'=='Release|x64'">%(PreprocessorDefinitions);ENABLE_ASSEMBLY=1</PreprocessorDefinitions>
+      <PreprocessorDefinitions Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">%(PreprocessorDefinitions);ENABLE_ASSEMBLY=1</PreprocessorDefinitions>
+      <PreprocessorDefinitions Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">%(PreprocessorDefinitions);ENABLE_ASSEMBLY=1</PreprocessorDefinitions>
+    </ClCompile>
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\x265\source\common\primitives.h" />
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\x265\source\common\pixel.cpp">
+      <PreprocessorDefinitions Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">%(PreprocessorDefinitions);ENABLE_ASSEMBLY=1</PreprocessorDefinitions>
+      <PreprocessorDefinitions Condition="'$(Configuration)|$(Platform)'=='Release|x64'">%(PreprocessorDefinitions);ENABLE_ASSEMBLY=1</PreprocessorDefinitions>
+      <PreprocessorDefinitions Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">%(PreprocessorDefinitions);ENABLE_ASSEMBLY=1</PreprocessorDefinitions>
+      <PreprocessorDefinitions Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">%(PreprocessorDefinitions);ENABLE_ASSEMBLY=1</PreprocessorDefinitions>
+    </ClCompile>
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\x265\source\common\dct.cpp" />
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\x265\source\common\lowpassdct.cpp" />
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\x265\source\common\ipfilter.cpp" />
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\x265\source\common\intrapred.cpp" />
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\x265\source\common\loopfilter.cpp" />
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\x265\source\common\constants.cpp" />
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\x265\source\common\constants.h" />
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\x265\source\common\cpu.cpp" />
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\x265\source\common\cpu.h" />
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\x265\source\common\version.cpp">
+      <PreprocessorDefinitions Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">%(PreprocessorDefinitions);X265_VERSION=0.0;ENABLE_ASSEMBLY=1</PreprocessorDefinitions>
+      <PreprocessorDefinitions Condition="'$(Configuration)|$(Platform)'=='Release|x64'">%(PreprocessorDefinitions);X265_VERSION=0.0;ENABLE_ASSEMBLY=1</PreprocessorDefinitions>
+      <PreprocessorDefinitions Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">%(PreprocessorDefinitions);X265_VERSION=0.0;ENABLE_ASSEMBLY=1</PreprocessorDefinitions>
+      <PreprocessorDefinitions Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">%(PreprocessorDefinitions);X265_VERSION=0.0;ENABLE_ASSEMBLY=1</PreprocessorDefinitions>
+    </ClCompile>
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\x265\source\common\threading.cpp">
+      <PreprocessorDefinitions Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">%(PreprocessorDefinitions);ENABLE_ASSEMBLY=1</PreprocessorDefinitions>
+      <PreprocessorDefinitions Condition="'$(Configuration)|$(Platform)'=='Release|x64'">%(PreprocessorDefinitions);ENABLE_ASSEMBLY=1</PreprocessorDefinitions>
+      <PreprocessorDefinitions Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">%(PreprocessorDefinitions);ENABLE_ASSEMBLY=1</PreprocessorDefinitions>
+      <PreprocessorDefinitions Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">%(PreprocessorDefinitions);ENABLE_ASSEMBLY=1</PreprocessorDefinitions>
+    </ClCompile>
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\x265\source\common\threading.h" />
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\x265\source\common\threadpool.cpp" />
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\x265\source\common\threadpool.h" />
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\x265\source\common\wavefront.h" />
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\x265\source\common\wavefront.cpp" />
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\x265\source\common\md5.cpp" />
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\x265\source\common\md5.h" />
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\x265\source\common\bitstream.h" />
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\x265\source\common\bitstream.cpp" />
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\x265\source\common\yuv.cpp" />
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\x265\source\common\yuv.h" />
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\x265\source\common\shortyuv.cpp" />
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\x265\source\common\shortyuv.h" />
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\x265\source\common\picyuv.cpp" />
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\x265\source\common\picyuv.h" />
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\x265\source\common\common.cpp" />
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\x265\source\common\common.h" />
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\x265\source\common\param.cpp" />
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\x265\source\common\param.h" />
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\x265\source\common\frame.cpp" />
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\x265\source\common\frame.h" />
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\x265\source\common\framedata.cpp" />
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\x265\source\common\framedata.h" />
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\x265\source\common\cudata.cpp" />
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\x265\source\common\cudata.h" />
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\x265\source\common\slice.cpp" />
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\x265\source\common\slice.h" />
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\x265\source\common\lowres.cpp" />
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\x265\source\common\lowres.h" />
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\x265\source\common\mv.h" />
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\x265\source\common\piclist.cpp" />
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\x265\source\common\piclist.h" />
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\x265\source\common\predict.cpp" />
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\x265\source\common\predict.h" />
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\x265\source\common\scalinglist.cpp" />
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\x265\source\common\scalinglist.h" />
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\x265\source\common\quant.cpp" />
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\x265\source\common\quant.h" />
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\x265\source\common\contexts.h" />
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\x265\source\common\deblock.cpp" />
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\x265\source\common\deblock.h" />
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\x265\source\common\scaler.cpp" />
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\x265\source\common\scaler.h" />
+  </ItemGroup>
+  <ItemGroup />
+  <ItemGroup>
+    <ProjectReference Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\build\x265\ZERO_CHECK.vcxproj">
+      <Project>{3B74B62D-9DB4-3082-A814-E1A9C1DE6582}</Project>
+      <Name>ZERO_CHECK</Name>
+      <ReferenceOutputAssembly>false</ReferenceOutputAssembly>
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+    <Import Project="C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-3.31\Templates\MSBuild\nasm.targets" />
+  </ImportGroup>
+</Project>

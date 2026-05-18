@@ -1,0 +1,491 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <PreferredToolArchitecture>x64</PreferredToolArchitecture>
+  </PropertyGroup>
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="MinSizeRel|x64">
+      <Configuration>MinSizeRel</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="RelWithDebInfo|x64">
+      <Configuration>RelWithDebInfo</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{7A817355-F20A-3D0F-A932-531DC5DD295C}</ProjectGuid>
+    <Keyword>Win32Proj</Keyword>
+    <WindowsTargetPlatformVersion>10.0.26100.0</WindowsTargetPlatformVersion>
+    <Platform>x64</Platform>
+    <ProjectName>heif</ProjectName>
+    <VCProjectUpgraderObjectName>NoUpgrade</VCProjectUpgraderObjectName>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <CharacterSet>MultiByte</CharacterSet>
+    <PlatformToolset>v143</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <CharacterSet>MultiByte</CharacterSet>
+    <PlatformToolset>v143</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <CharacterSet>MultiByte</CharacterSet>
+    <PlatformToolset>v143</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <CharacterSet>MultiByte</CharacterSet>
+    <PlatformToolset>v143</PlatformToolset>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup>
+    <_ProjectFileVersion>10.0.20506.1</_ProjectFileVersion>
+    <OutDir Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">G:\VisualStudioProjects\ImageToHeicConverterGUI\build\libheif\libheif\Debug\</OutDir>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">heif.dir\Debug\</IntDir>
+    <TargetName Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">heif</TargetName>
+    <TargetExt Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">.lib</TargetExt>
+    <OutDir Condition="'$(Configuration)|$(Platform)'=='Release|x64'">G:\VisualStudioProjects\ImageToHeicConverterGUI\build\libheif\libheif\Release\</OutDir>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='Release|x64'">heif.dir\Release\</IntDir>
+    <TargetName Condition="'$(Configuration)|$(Platform)'=='Release|x64'">heif</TargetName>
+    <TargetExt Condition="'$(Configuration)|$(Platform)'=='Release|x64'">.lib</TargetExt>
+    <OutDir Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">G:\VisualStudioProjects\ImageToHeicConverterGUI\build\libheif\libheif\MinSizeRel\</OutDir>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">heif.dir\MinSizeRel\</IntDir>
+    <TargetName Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">heif</TargetName>
+    <TargetExt Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">.lib</TargetExt>
+    <OutDir Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">G:\VisualStudioProjects\ImageToHeicConverterGUI\build\libheif\libheif\RelWithDebInfo\</OutDir>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">heif.dir\RelWithDebInfo\</IntDir>
+    <TargetName Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">heif</TargetName>
+    <TargetExt Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">.lib</TargetExt>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <AdditionalIncludeDirectories>G:\VisualStudioProjects\ImageToHeicConverterGUI\build\libheif;G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif;G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\api;G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\include\libheif;G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\include;G:\VisualStudioProjects\ImageToHeicConverterGUI\thirdparty\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalOptions>%(AdditionalOptions) /utf-8</AdditionalOptions>
+      <AssemblerListingLocation>$(IntDir)</AssemblerListingLocation>
+      <BasicRuntimeChecks>EnableFastChecks</BasicRuntimeChecks>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <ExceptionHandling>
+      </ExceptionHandling>
+      <InlineFunctionExpansion>Disabled</InlineFunctionExpansion>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <MinimalRebuild></MinimalRebuild>
+      <Optimization>Disabled</Optimization>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+      <SupportJustMyCode></SupportJustMyCode>
+      <UseFullPaths>false</UseFullPaths>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);LIBHEIF_EXPORTS;HAVE_VISIBILITY;HAVE_X265=1;ENABLE_MULTITHREADING_SUPPORT=1;ENABLE_PARALLEL_TILE_DECODING=1;HEIF_WITH_OMAF=1;HAVE_BIT;IS_BIG_ENDIAN=0;CMAKE_INTDIR="Debug"</PreprocessorDefinitions>
+      <ObjectFileName>$(IntDir)</ObjectFileName>
+      <ScanSourceForModuleDependencies>false</ScanSourceForModuleDependencies>
+    </ClCompile>
+    <ResourceCompile>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_DEBUG;LIBHEIF_EXPORTS;HAVE_VISIBILITY;HAVE_X265=1;ENABLE_MULTITHREADING_SUPPORT=1;ENABLE_PARALLEL_TILE_DECODING=1;HEIF_WITH_OMAF=1;HAVE_BIT;IS_BIG_ENDIAN=0;CMAKE_INTDIR=\"Debug\"</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>G:\VisualStudioProjects\ImageToHeicConverterGUI\build\libheif;G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif;G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\api;G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\include\libheif;G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\include;G:\VisualStudioProjects\ImageToHeicConverterGUI\thirdparty\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ResourceCompile>
+    <Midl>
+      <AdditionalIncludeDirectories>G:\VisualStudioProjects\ImageToHeicConverterGUI\build\libheif;G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif;G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\api;G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\include\libheif;G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\include;G:\VisualStudioProjects\ImageToHeicConverterGUI\thirdparty\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <OutputDirectory>$(ProjectDir)/$(IntDir)</OutputDirectory>
+      <HeaderFileName>%(Filename).h</HeaderFileName>
+      <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
+      <InterfaceIdentifierFileName>%(Filename)_i.c</InterfaceIdentifierFileName>
+      <ProxyFileName>%(Filename)_p.c</ProxyFileName>
+    </Midl>
+    <Lib>
+      <AdditionalOptions>%(AdditionalOptions) /machine:x64</AdditionalOptions>
+    </Lib>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <AdditionalIncludeDirectories>G:\VisualStudioProjects\ImageToHeicConverterGUI\build\libheif;G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif;G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\api;G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\include\libheif;G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\include;G:\VisualStudioProjects\ImageToHeicConverterGUI\thirdparty\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalOptions>%(AdditionalOptions) /utf-8</AdditionalOptions>
+      <AssemblerListingLocation>$(IntDir)</AssemblerListingLocation>
+      <BasicRuntimeChecks>Default</BasicRuntimeChecks>
+      <ExceptionHandling>
+      </ExceptionHandling>
+      <InlineFunctionExpansion>AnySuitable</InlineFunctionExpansion>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <MinimalRebuild></MinimalRebuild>
+      <Optimization>MaxSpeed</Optimization>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+      <SupportJustMyCode></SupportJustMyCode>
+      <UseFullPaths>false</UseFullPaths>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);NDEBUG;LIBHEIF_EXPORTS;HAVE_VISIBILITY;HAVE_X265=1;ENABLE_MULTITHREADING_SUPPORT=1;ENABLE_PARALLEL_TILE_DECODING=1;HEIF_WITH_OMAF=1;HAVE_BIT;IS_BIG_ENDIAN=0;CMAKE_INTDIR="Release"</PreprocessorDefinitions>
+      <ObjectFileName>$(IntDir)</ObjectFileName>
+      <DebugInformationFormat>
+      </DebugInformationFormat>
+      <ScanSourceForModuleDependencies>false</ScanSourceForModuleDependencies>
+    </ClCompile>
+    <ResourceCompile>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;NDEBUG;LIBHEIF_EXPORTS;HAVE_VISIBILITY;HAVE_X265=1;ENABLE_MULTITHREADING_SUPPORT=1;ENABLE_PARALLEL_TILE_DECODING=1;HEIF_WITH_OMAF=1;HAVE_BIT;IS_BIG_ENDIAN=0;CMAKE_INTDIR=\"Release\"</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>G:\VisualStudioProjects\ImageToHeicConverterGUI\build\libheif;G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif;G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\api;G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\include\libheif;G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\include;G:\VisualStudioProjects\ImageToHeicConverterGUI\thirdparty\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ResourceCompile>
+    <Midl>
+      <AdditionalIncludeDirectories>G:\VisualStudioProjects\ImageToHeicConverterGUI\build\libheif;G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif;G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\api;G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\include\libheif;G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\include;G:\VisualStudioProjects\ImageToHeicConverterGUI\thirdparty\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <OutputDirectory>$(ProjectDir)/$(IntDir)</OutputDirectory>
+      <HeaderFileName>%(Filename).h</HeaderFileName>
+      <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
+      <InterfaceIdentifierFileName>%(Filename)_i.c</InterfaceIdentifierFileName>
+      <ProxyFileName>%(Filename)_p.c</ProxyFileName>
+    </Midl>
+    <Lib>
+      <AdditionalOptions>%(AdditionalOptions) /machine:x64</AdditionalOptions>
+    </Lib>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">
+    <ClCompile>
+      <AdditionalIncludeDirectories>G:\VisualStudioProjects\ImageToHeicConverterGUI\build\libheif;G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif;G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\api;G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\include\libheif;G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\include;G:\VisualStudioProjects\ImageToHeicConverterGUI\thirdparty\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalOptions>%(AdditionalOptions) /utf-8</AdditionalOptions>
+      <AssemblerListingLocation>$(IntDir)</AssemblerListingLocation>
+      <BasicRuntimeChecks>Default</BasicRuntimeChecks>
+      <ExceptionHandling>
+      </ExceptionHandling>
+      <InlineFunctionExpansion>OnlyExplicitInline</InlineFunctionExpansion>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <MinimalRebuild></MinimalRebuild>
+      <Optimization>MinSpace</Optimization>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+      <SupportJustMyCode></SupportJustMyCode>
+      <UseFullPaths>false</UseFullPaths>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);NDEBUG;LIBHEIF_EXPORTS;HAVE_VISIBILITY;HAVE_X265=1;ENABLE_MULTITHREADING_SUPPORT=1;ENABLE_PARALLEL_TILE_DECODING=1;HEIF_WITH_OMAF=1;HAVE_BIT;IS_BIG_ENDIAN=0;CMAKE_INTDIR="MinSizeRel"</PreprocessorDefinitions>
+      <ObjectFileName>$(IntDir)</ObjectFileName>
+      <DebugInformationFormat>
+      </DebugInformationFormat>
+      <ScanSourceForModuleDependencies>false</ScanSourceForModuleDependencies>
+    </ClCompile>
+    <ResourceCompile>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;NDEBUG;LIBHEIF_EXPORTS;HAVE_VISIBILITY;HAVE_X265=1;ENABLE_MULTITHREADING_SUPPORT=1;ENABLE_PARALLEL_TILE_DECODING=1;HEIF_WITH_OMAF=1;HAVE_BIT;IS_BIG_ENDIAN=0;CMAKE_INTDIR=\"MinSizeRel\"</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>G:\VisualStudioProjects\ImageToHeicConverterGUI\build\libheif;G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif;G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\api;G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\include\libheif;G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\include;G:\VisualStudioProjects\ImageToHeicConverterGUI\thirdparty\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ResourceCompile>
+    <Midl>
+      <AdditionalIncludeDirectories>G:\VisualStudioProjects\ImageToHeicConverterGUI\build\libheif;G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif;G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\api;G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\include\libheif;G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\include;G:\VisualStudioProjects\ImageToHeicConverterGUI\thirdparty\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <OutputDirectory>$(ProjectDir)/$(IntDir)</OutputDirectory>
+      <HeaderFileName>%(Filename).h</HeaderFileName>
+      <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
+      <InterfaceIdentifierFileName>%(Filename)_i.c</InterfaceIdentifierFileName>
+      <ProxyFileName>%(Filename)_p.c</ProxyFileName>
+    </Midl>
+    <Lib>
+      <AdditionalOptions>%(AdditionalOptions) /machine:x64</AdditionalOptions>
+    </Lib>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">
+    <ClCompile>
+      <AdditionalIncludeDirectories>G:\VisualStudioProjects\ImageToHeicConverterGUI\build\libheif;G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif;G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\api;G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\include\libheif;G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\include;G:\VisualStudioProjects\ImageToHeicConverterGUI\thirdparty\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalOptions>%(AdditionalOptions) /utf-8</AdditionalOptions>
+      <AssemblerListingLocation>$(IntDir)</AssemblerListingLocation>
+      <BasicRuntimeChecks>Default</BasicRuntimeChecks>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <ExceptionHandling>
+      </ExceptionHandling>
+      <InlineFunctionExpansion>OnlyExplicitInline</InlineFunctionExpansion>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <MinimalRebuild></MinimalRebuild>
+      <Optimization>MaxSpeed</Optimization>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+      <SupportJustMyCode></SupportJustMyCode>
+      <UseFullPaths>false</UseFullPaths>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);NDEBUG;LIBHEIF_EXPORTS;HAVE_VISIBILITY;HAVE_X265=1;ENABLE_MULTITHREADING_SUPPORT=1;ENABLE_PARALLEL_TILE_DECODING=1;HEIF_WITH_OMAF=1;HAVE_BIT;IS_BIG_ENDIAN=0;CMAKE_INTDIR="RelWithDebInfo"</PreprocessorDefinitions>
+      <ObjectFileName>$(IntDir)</ObjectFileName>
+      <ScanSourceForModuleDependencies>false</ScanSourceForModuleDependencies>
+    </ClCompile>
+    <ResourceCompile>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;NDEBUG;LIBHEIF_EXPORTS;HAVE_VISIBILITY;HAVE_X265=1;ENABLE_MULTITHREADING_SUPPORT=1;ENABLE_PARALLEL_TILE_DECODING=1;HEIF_WITH_OMAF=1;HAVE_BIT;IS_BIG_ENDIAN=0;CMAKE_INTDIR=\"RelWithDebInfo\"</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>G:\VisualStudioProjects\ImageToHeicConverterGUI\build\libheif;G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif;G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\api;G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\include\libheif;G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\include;G:\VisualStudioProjects\ImageToHeicConverterGUI\thirdparty\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ResourceCompile>
+    <Midl>
+      <AdditionalIncludeDirectories>G:\VisualStudioProjects\ImageToHeicConverterGUI\build\libheif;G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif;G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\api;G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\include\libheif;G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\include;G:\VisualStudioProjects\ImageToHeicConverterGUI\thirdparty\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <OutputDirectory>$(ProjectDir)/$(IntDir)</OutputDirectory>
+      <HeaderFileName>%(Filename).h</HeaderFileName>
+      <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
+      <InterfaceIdentifierFileName>%(Filename)_i.c</InterfaceIdentifierFileName>
+      <ProxyFileName>%(Filename)_p.c</ProxyFileName>
+    </Midl>
+    <Lib>
+      <AdditionalOptions>%(AdditionalOptions) /machine:x64</AdditionalOptions>
+    </Lib>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <CustomBuild Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\CMakeLists.txt">
+      <UseUtf8Encoding>Always</UseUtf8Encoding>
+      <Message Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Building Custom Rule G:/VisualStudioProjects/ImageToHeicConverterGUI/extern/libheif/libheif/CMakeLists.txt</Message>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">setlocal
+"C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin\cmake.exe" -SG:/VisualStudioProjects/ImageToHeicConverterGUI/extern/libheif -BG:/VisualStudioProjects/ImageToHeicConverterGUI/build/libheif --check-stamp-file G:/VisualStudioProjects/ImageToHeicConverterGUI/build/libheif/libheif/CMakeFiles/generate.stamp
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd</Command>
+      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-3.31\Modules\BasicConfigVersion-ExactVersion.cmake.in;C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-3.31\Modules\CMakePackageConfigHelpers.cmake;C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-3.31\Modules\CheckCSourceCompiles.cmake;C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-3.31\Modules\CheckIncludeFile.cmake;C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-3.31\Modules\CheckLibraryExists.cmake;C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-3.31\Modules\FindPackageHandleStandardArgs.cmake;C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-3.31\Modules\FindPackageMessage.cmake;C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-3.31\Modules\FindThreads.cmake;C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-3.31\Modules\Internal\CheckSourceCompiles.cmake;C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-3.31\Modules\WriteBasicConfigVersionFile.cmake;G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\api\libheif\heif_version.h.in;%(AdditionalInputs)</AdditionalInputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">G:\VisualStudioProjects\ImageToHeicConverterGUI\build\libheif\libheif\CMakeFiles\generate.stamp</Outputs>
+      <LinkObjects Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">false</LinkObjects>
+      <Message Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Building Custom Rule G:/VisualStudioProjects/ImageToHeicConverterGUI/extern/libheif/libheif/CMakeLists.txt</Message>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Release|x64'">setlocal
+"C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin\cmake.exe" -SG:/VisualStudioProjects/ImageToHeicConverterGUI/extern/libheif -BG:/VisualStudioProjects/ImageToHeicConverterGUI/build/libheif --check-stamp-file G:/VisualStudioProjects/ImageToHeicConverterGUI/build/libheif/libheif/CMakeFiles/generate.stamp
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd</Command>
+      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='Release|x64'">C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-3.31\Modules\BasicConfigVersion-ExactVersion.cmake.in;C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-3.31\Modules\CMakePackageConfigHelpers.cmake;C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-3.31\Modules\CheckCSourceCompiles.cmake;C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-3.31\Modules\CheckIncludeFile.cmake;C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-3.31\Modules\CheckLibraryExists.cmake;C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-3.31\Modules\FindPackageHandleStandardArgs.cmake;C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-3.31\Modules\FindPackageMessage.cmake;C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-3.31\Modules\FindThreads.cmake;C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-3.31\Modules\Internal\CheckSourceCompiles.cmake;C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-3.31\Modules\WriteBasicConfigVersionFile.cmake;G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\api\libheif\heif_version.h.in;%(AdditionalInputs)</AdditionalInputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Release|x64'">G:\VisualStudioProjects\ImageToHeicConverterGUI\build\libheif\libheif\CMakeFiles\generate.stamp</Outputs>
+      <LinkObjects Condition="'$(Configuration)|$(Platform)'=='Release|x64'">false</LinkObjects>
+      <Message Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">Building Custom Rule G:/VisualStudioProjects/ImageToHeicConverterGUI/extern/libheif/libheif/CMakeLists.txt</Message>
+      <Command Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">setlocal
+"C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin\cmake.exe" -SG:/VisualStudioProjects/ImageToHeicConverterGUI/extern/libheif -BG:/VisualStudioProjects/ImageToHeicConverterGUI/build/libheif --check-stamp-file G:/VisualStudioProjects/ImageToHeicConverterGUI/build/libheif/libheif/CMakeFiles/generate.stamp
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd</Command>
+      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-3.31\Modules\BasicConfigVersion-ExactVersion.cmake.in;C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-3.31\Modules\CMakePackageConfigHelpers.cmake;C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-3.31\Modules\CheckCSourceCompiles.cmake;C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-3.31\Modules\CheckIncludeFile.cmake;C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-3.31\Modules\CheckLibraryExists.cmake;C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-3.31\Modules\FindPackageHandleStandardArgs.cmake;C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-3.31\Modules\FindPackageMessage.cmake;C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-3.31\Modules\FindThreads.cmake;C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-3.31\Modules\Internal\CheckSourceCompiles.cmake;C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-3.31\Modules\WriteBasicConfigVersionFile.cmake;G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\api\libheif\heif_version.h.in;%(AdditionalInputs)</AdditionalInputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">G:\VisualStudioProjects\ImageToHeicConverterGUI\build\libheif\libheif\CMakeFiles\generate.stamp</Outputs>
+      <LinkObjects Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">false</LinkObjects>
+      <Message Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">Building Custom Rule G:/VisualStudioProjects/ImageToHeicConverterGUI/extern/libheif/libheif/CMakeLists.txt</Message>
+      <Command Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">setlocal
+"C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin\cmake.exe" -SG:/VisualStudioProjects/ImageToHeicConverterGUI/extern/libheif -BG:/VisualStudioProjects/ImageToHeicConverterGUI/build/libheif --check-stamp-file G:/VisualStudioProjects/ImageToHeicConverterGUI/build/libheif/libheif/CMakeFiles/generate.stamp
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd</Command>
+      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-3.31\Modules\BasicConfigVersion-ExactVersion.cmake.in;C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-3.31\Modules\CMakePackageConfigHelpers.cmake;C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-3.31\Modules\CheckCSourceCompiles.cmake;C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-3.31\Modules\CheckIncludeFile.cmake;C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-3.31\Modules\CheckLibraryExists.cmake;C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-3.31\Modules\FindPackageHandleStandardArgs.cmake;C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-3.31\Modules\FindPackageMessage.cmake;C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-3.31\Modules\FindThreads.cmake;C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-3.31\Modules\Internal\CheckSourceCompiles.cmake;C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-3.31\Modules\WriteBasicConfigVersionFile.cmake;G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\api\libheif\heif_version.h.in;%(AdditionalInputs)</AdditionalInputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">G:\VisualStudioProjects\ImageToHeicConverterGUI\build\libheif\libheif\CMakeFiles\generate.stamp</Outputs>
+      <LinkObjects Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">false</LinkObjects>
+    </CustomBuild>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\bitstream.cc" />
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\bitstream.h" />
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\box.cc" />
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\box.h" />
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\error.cc" />
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\error.h" />
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\context.cc" />
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\context.h" />
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\file.cc" />
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\file.h" />
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\file_layout.h" />
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\file_layout.cc" />
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\image\pixelimage.cc" />
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\image\pixelimage.h" />
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\image\image_description.cc" />
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\image\image_description.h" />
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\plugin_registry.cc" />
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\nclx.cc" />
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\nclx.h" />
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\plugin_registry.h" />
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\security_limits.cc" />
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\security_limits.h" />
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\init.cc" />
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\init.h" />
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\logging.h" />
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\logging.cc" />
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\compression.h" />
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\compression.cc" />
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\compression_brotli.cc" />
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\compression_zlib.cc" />
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\common_utils.cc" />
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\common_utils.h" />
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\region.cc" />
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\region.h" />
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\brands.cc" />
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\brands.h" />
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\id_creator.cc" />
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\id_creator.h" />
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\text.cc" />
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\text.h" />
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\api_structs.h" />
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\api\libheif\heif.cc" />
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\api\libheif\heif_library.cc" />
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\api\libheif\heif_image.cc" />
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\api\libheif\heif_color.cc" />
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\api\libheif\heif_regions.cc" />
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\api\libheif\heif_plugin.cc" />
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\api\libheif\heif_properties.cc" />
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\api\libheif\heif_items.cc" />
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\api\libheif\heif_sequences.cc" />
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\api\libheif\heif_tai_timestamps.cc" />
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\api\libheif\heif_brands.cc" />
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\api\libheif\heif_metadata.cc" />
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\api\libheif\heif_aux_images.cc" />
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\api\libheif\heif_entity_groups.cc" />
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\api\libheif\heif_security.cc" />
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\api\libheif\heif_encoding.cc" />
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\api\libheif\heif_decoding.cc" />
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\api\libheif\heif_image_handle.cc" />
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\api\libheif\heif_context.cc" />
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\api\libheif\heif_tiling.cc" />
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\api\libheif\heif_uncompressed.cc" />
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\api\libheif\heif_text.cc" />
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\codecs\decoder.h" />
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\codecs\decoder.cc" />
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\codecs\encoder.h" />
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\codecs\encoder.cc" />
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\image-items\hevc.cc" />
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\image-items\hevc.h" />
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\codecs\hevc_boxes.cc" />
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\codecs\hevc_boxes.h" />
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\codecs\hevc_dec.cc" />
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\codecs\hevc_dec.h" />
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\codecs\hevc_enc.cc" />
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\codecs\hevc_enc.h" />
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\image-items\avif.cc" />
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\image-items\avif.h" />
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\codecs\avif_enc.cc" />
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\codecs\avif_enc.h" />
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\codecs\avif_dec.cc" />
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\codecs\avif_dec.h" />
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\codecs\avif_boxes.cc" />
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\codecs\avif_boxes.h" />
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\image-items\jpeg.h" />
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\image-items\jpeg.cc" />
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\codecs\jpeg_boxes.h" />
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\codecs\jpeg_boxes.cc" />
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\codecs\jpeg_dec.h" />
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\codecs\jpeg_dec.cc" />
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\codecs\jpeg_enc.h" />
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\codecs\jpeg_enc.cc" />
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\image-items\jpeg2000.h" />
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\image-items\jpeg2000.cc" />
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\codecs\jpeg2000_dec.h" />
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\codecs\jpeg2000_dec.cc" />
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\codecs\jpeg2000_enc.h" />
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\codecs\jpeg2000_enc.cc" />
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\codecs\jpeg2000_boxes.h" />
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\codecs\jpeg2000_boxes.cc" />
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\image-items\vvc.h" />
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\image-items\vvc.cc" />
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\codecs\vvc_dec.h" />
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\codecs\vvc_dec.cc" />
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\codecs\vvc_enc.h" />
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\codecs\vvc_enc.cc" />
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\codecs\vvc_boxes.h" />
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\codecs\vvc_boxes.cc" />
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\image-items\avc.h" />
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\image-items\avc.cc" />
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\codecs\avc_boxes.h" />
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\codecs\avc_boxes.cc" />
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\codecs\avc_dec.h" />
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\codecs\avc_dec.cc" />
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\codecs\avc_enc.h" />
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\codecs\avc_enc.cc" />
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\image-items\mask_image.h" />
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\image-items\mask_image.cc" />
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\image-items\image_item.h" />
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\image-items\image_item.cc" />
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\image-items\grid.h" />
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\image-items\grid.cc" />
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\image-items\overlay.h" />
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\image-items\overlay.cc" />
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\image-items\iden.h" />
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\image-items\iden.cc" />
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\image-items\tiled.h" />
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\image-items\tiled.cc" />
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\color-conversion\colorconversion.cc" />
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\color-conversion\colorconversion.h" />
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\color-conversion\rgb2yuv.cc" />
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\color-conversion\rgb2yuv.h" />
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\color-conversion\rgb2yuv_sharp.cc" />
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\color-conversion\rgb2yuv_sharp.h" />
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\color-conversion\yuv2rgb.cc" />
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\color-conversion\yuv2rgb.h" />
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\color-conversion\rgb2rgb.cc" />
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\color-conversion\rgb2rgb.h" />
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\color-conversion\monochrome.cc" />
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\color-conversion\monochrome.h" />
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\color-conversion\hdr_sdr.cc" />
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\color-conversion\hdr_sdr.h" />
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\color-conversion\alpha.cc" />
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\color-conversion\alpha.h" />
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\color-conversion\chroma_sampling.cc" />
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\color-conversion\chroma_sampling.h" />
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\color-conversion\bayer_bilinear.cc" />
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\color-conversion\bayer_bilinear.h" />
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\sequences\seq_boxes.h" />
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\sequences\seq_boxes.cc" />
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\sequences\chunk.h" />
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\sequences\chunk.cc" />
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\sequences\track.h" />
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\sequences\track.cc" />
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\sequences\track_visual.h" />
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\sequences\track_visual.cc" />
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\sequences\track_metadata.h" />
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\sequences\track_metadata.cc" />
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\api\libheif\heif.h" />
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\api\libheif\heif_library.h" />
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\api\libheif\heif_image.h" />
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\api\libheif\heif_color.h" />
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\api\libheif\heif_error.h" />
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\api\libheif\heif_plugin.h" />
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\api\libheif\heif_properties.h" />
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\api\libheif\heif_regions.h" />
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\api\libheif\heif_items.h" />
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\api\libheif\heif_sequences.h" />
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\api\libheif\heif_tai_timestamps.h" />
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\api\libheif\heif_brands.h" />
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\api\libheif\heif_metadata.h" />
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\api\libheif\heif_aux_images.h" />
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\api\libheif\heif_entity_groups.h" />
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\api\libheif\heif_security.h" />
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\api\libheif\heif_encoding.h" />
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\api\libheif\heif_decoding.h" />
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\api\libheif\heif_image_handle.h" />
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\api\libheif\heif_context.h" />
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\api\libheif\heif_tiling.h" />
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\api\libheif\heif_uncompressed.h" />
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\api\libheif\heif_uncompressed_types.h" />
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\api\libheif\heif_text.h" />
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\api\libheif\heif_cxx.h" />
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\build\libheif\libheif\heif_version.h" />
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\plugins\encoder_x265.h" />
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\plugins\encoder_x265.cc" />
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\plugins\encoder_mask.h" />
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\plugins\encoder_mask.cc" />
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\plugins\nalu_utils.h" />
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\plugins\nalu_utils.cc" />
+    <ClInclude Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\omaf_boxes.h" />
+    <ClCompile Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\extern\libheif\libheif\omaf_boxes.cc" />
+  </ItemGroup>
+  <ItemGroup />
+  <ItemGroup>
+    <ProjectReference Include="G:\VisualStudioProjects\ImageToHeicConverterGUI\build\libheif\ZERO_CHECK.vcxproj">
+      <Project>{1B08EDC2-D111-3409-92CA-6A51AD28D829}</Project>
+      <Name>ZERO_CHECK</Name>
+      <ReferenceOutputAssembly>false</ReferenceOutputAssembly>
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>
