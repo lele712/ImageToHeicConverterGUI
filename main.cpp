@@ -1,5 +1,5 @@
-﻿#ifndef _WIN32_WINNT
-#define _WIN32_WINNT 0x0A00
+#ifndef _WIN32_WINNT
+#define _WIN32_WINNT 0x0601
 #endif
 
 #ifndef UNICODE
@@ -5139,23 +5139,123 @@ void StartConvert() {
     }
 }
 
+#ifndef WM_DPICHANGED
+#define WM_DPICHANGED 0x02E0
+#endif
+
+const UINT DEFAULT_SCREEN_DPI_COMPAT = 96;
+
+UINT GetSystemDpiCompat() {
+    HMODULE user32 = GetModuleHandleW(L"user32.dll");
+
+    if (user32) {
+        typedef UINT(WINAPI* GetDpiForSystemProc)();
+        GetDpiForSystemProc pGetDpiForSystem = reinterpret_cast<GetDpiForSystemProc>(
+            GetProcAddress(user32, "GetDpiForSystem")
+            );
+
+        if (pGetDpiForSystem) {
+            UINT dpi = pGetDpiForSystem();
+
+            if (dpi > 0) {
+                return dpi;
+            }
+        }
+    }
+
+    HDC hdc = GetDC(nullptr);
+
+    if (hdc) {
+        int dpi = GetDeviceCaps(hdc, LOGPIXELSX);
+        ReleaseDC(nullptr, hdc);
+
+        if (dpi > 0) {
+            return static_cast<UINT>(dpi);
+        }
+    }
+
+    return DEFAULT_SCREEN_DPI_COMPAT;
+}
+
+UINT GetWindowDpiCompat(HWND hwnd) {
+    HMODULE user32 = GetModuleHandleW(L"user32.dll");
+
+    if (user32) {
+        typedef UINT(WINAPI* GetDpiForWindowProc)(HWND);
+        GetDpiForWindowProc pGetDpiForWindow = reinterpret_cast<GetDpiForWindowProc>(
+            GetProcAddress(user32, "GetDpiForWindow")
+            );
+
+        if (pGetDpiForWindow) {
+            UINT dpi = pGetDpiForWindow(hwnd);
+
+            if (dpi > 0) {
+                return dpi;
+            }
+        }
+    }
+
+    HDC hdc = GetDC(hwnd ? hwnd : nullptr);
+
+    if (hdc) {
+        int dpi = GetDeviceCaps(hdc, LOGPIXELSX);
+        ReleaseDC(hwnd ? hwnd : nullptr, hdc);
+
+        if (dpi > 0) {
+            return static_cast<UINT>(dpi);
+        }
+    }
+
+    return GetSystemDpiCompat();
+}
+
 void EnableDpiAwareness() {
     HMODULE user32 = GetModuleHandleW(L"user32.dll");
 
-    if (!user32) {
-        SetProcessDPIAware();
-        return;
+    if (user32) {
+        typedef BOOL(WINAPI* SetProcessDpiAwarenessContextProc)(HANDLE);
+        SetProcessDpiAwarenessContextProc pSetCtx = reinterpret_cast<SetProcessDpiAwarenessContextProc>(
+            GetProcAddress(user32, "SetProcessDpiAwarenessContext")
+            );
+
+        if (pSetCtx) {
+            const HANDLE dpiAwarenessContextPerMonitorAwareV2 = reinterpret_cast<HANDLE>(static_cast<INT_PTR>(-4));
+
+            if (pSetCtx(dpiAwarenessContextPerMonitorAwareV2)) {
+                return;
+            }
+        }
     }
 
-    auto pSetCtx = reinterpret_cast<BOOL(WINAPI*)(DPI_AWARENESS_CONTEXT)>(
-        GetProcAddress(user32, "SetProcessDpiAwarenessContext")
-        );
+    HMODULE shcore = LoadLibraryW(L"shcore.dll");
 
-    if (pSetCtx) {
-        pSetCtx(DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2);
+    if (shcore) {
+        typedef HRESULT(WINAPI* SetProcessDpiAwarenessProc)(int);
+        SetProcessDpiAwarenessProc pSetProcessDpiAwareness = reinterpret_cast<SetProcessDpiAwarenessProc>(
+            GetProcAddress(shcore, "SetProcessDpiAwareness")
+            );
+
+        if (pSetProcessDpiAwareness) {
+            const int processPerMonitorDpiAware = 2;
+
+            if (SUCCEEDED(pSetProcessDpiAwareness(processPerMonitorDpiAware))) {
+                FreeLibrary(shcore);
+                return;
+            }
+        }
+
+        FreeLibrary(shcore);
     }
-    else {
-        SetProcessDPIAware();
+
+    if (user32) {
+        typedef BOOL(WINAPI* SetProcessDPIAwareProc)();
+        SetProcessDPIAwareProc pSetProcessDPIAware = reinterpret_cast<SetProcessDPIAwareProc>(
+            GetProcAddress(user32, "SetProcessDPIAware")
+            );
+
+        if (pSetProcessDPIAware) {
+            pSetProcessDPIAware();
+        }
     }
 }
 
@@ -5314,7 +5414,7 @@ void CreateControls(HWND hwnd) {
 LRESULT CALLBACK WndProc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp) {
     switch (msg) {
     case WM_CREATE:
-        g_dpi = GetDpiForWindow(hwnd);
+        g_dpi = GetWindowDpiCompat(hwnd);
 
         if (!g_bgBrush) {
             g_bgBrush = CreateSolidBrush(GetSysColor(COLOR_WINDOW));
@@ -5839,7 +5939,7 @@ int APIENTRY wWinMain(HINSTANCE hInstance, HINSTANCE, LPWSTR, int nCmdShow) {
 
     RegisterClassW(&wc);
 
-    g_dpi = GetDpiForSystem();
+    g_dpi = GetSystemDpiCompat();
 
     DWORD style = WS_OVERLAPPED | WS_CAPTION | WS_SYSMENU | WS_MINIMIZEBOX;
     DWORD exStyle = 0;
