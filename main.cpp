@@ -32,6 +32,7 @@
 
 #include <windows.h>
 #include <commctrl.h>
+#include <uxtheme.h>
 #include <shobjidl.h>
 #include <shellapi.h>
 #include <shlwapi.h>
@@ -59,6 +60,7 @@
 #include <cstdarg>
 
 #pragma comment(lib, "comctl32.lib")
+#pragma comment(lib, "uxtheme.lib")
 #pragma comment(lib, "shell32.lib")
 #pragma comment(lib, "ole32.lib")
 #pragma comment(lib, "oleaut32.lib")
@@ -76,6 +78,14 @@
 "language='*'\"")
 
 using Microsoft::WRL::ComPtr;
+
+#ifndef LVS_EX_DOUBLEBUFFER
+#define LVS_EX_DOUBLEBUFFER 0x00010000
+#endif
+
+#ifndef LVS_EX_LABELTIP
+#define LVS_EX_LABELTIP 0x00004000
+#endif
 
 enum {
     IDC_ADD_FILE = 1001,
@@ -912,6 +922,296 @@ std::wstring DirectoryOf(const std::wstring& path) {
 
 std::wstring FileNameOf(const std::wstring& path) {
     return PathFindFileNameW(path.c_str());
+}
+
+bool IsPathSlash(wchar_t ch) {
+    return ch == L'\\' || ch == L'/';
+}
+
+int TextWidthForHdc(HDC hdc, const std::wstring& text) {
+    if (!hdc || text.empty()) {
+        return 0;
+    }
+
+    SIZE size = {};
+
+    if (!GetTextExtentPoint32W(
+        hdc,
+        text.c_str(),
+        static_cast<int>(text.size()),
+        &size
+    )) {
+        return 0;
+    }
+
+    return size.cx;
+}
+
+bool TextFitsForHdc(HDC hdc, const std::wstring& text, int maxWidth) {
+    if (maxWidth <= 0) {
+        return text.empty();
+    }
+
+    return TextWidthForHdc(hdc, text) <= maxWidth;
+}
+
+std::wstring DisplayRootOfPath(const std::wstring& path) {
+    if (path.empty()) {
+        return L"";
+    }
+
+    const std::wstring deviceUncPrefix = L"\\\\?\\UNC\\";
+
+    if (path.compare(0, deviceUncPrefix.size(), deviceUncPrefix) == 0) {
+        size_t serverStart = deviceUncPrefix.size();
+        size_t serverEnd = path.find_first_of(L"\\/", serverStart);
+
+        if (serverEnd == std::wstring::npos) {
+            return L"\\\\" + path.substr(serverStart);
+        }
+
+        size_t shareEnd = path.find_first_of(L"\\/", serverEnd + 1);
+
+        if (shareEnd == std::wstring::npos) {
+            return L"\\\\" + path.substr(serverStart);
+        }
+
+        return L"\\\\" + path.substr(serverStart, shareEnd - serverStart + 1);
+    }
+
+    const std::wstring devicePrefix = L"\\\\?\\";
+
+    if (path.compare(0, devicePrefix.size(), devicePrefix) == 0 &&
+        path.size() >= devicePrefix.size() + 3 &&
+        path[devicePrefix.size() + 1] == L':' &&
+        IsPathSlash(path[devicePrefix.size() + 2])) {
+        return path.substr(devicePrefix.size(), 3);
+    }
+
+    if (path.size() >= 3 && path[1] == L':' && IsPathSlash(path[2])) {
+        return path.substr(0, 3);
+    }
+
+    if (path.size() >= 2 && path[1] == L':') {
+        return path.substr(0, 2);
+    }
+
+    if (path.size() >= 2 && IsPathSlash(path[0]) && IsPathSlash(path[1])) {
+        size_t serverEnd = path.find_first_of(L"\\/", 2);
+
+        if (serverEnd == std::wstring::npos) {
+            return path;
+        }
+
+        size_t shareEnd = path.find_first_of(L"\\/", serverEnd + 1);
+
+        if (shareEnd == std::wstring::npos) {
+            return path;
+        }
+
+        return path.substr(0, shareEnd + 1);
+    }
+
+    if (IsPathSlash(path[0])) {
+        return L"\\";
+    }
+
+    return L"";
+}
+
+std::wstring RootEllipsisPrefix(const std::wstring& root) {
+    std::wstring prefix = root;
+    std::replace(prefix.begin(), prefix.end(), L'/', L'\\');
+
+    if (!prefix.empty() && !IsPathSlash(prefix.back())) {
+        prefix += L"\\";
+    }
+
+    prefix += L"...\\";
+    return prefix;
+}
+
+std::wstring CompactTextMiddleForWidth(
+    HDC hdc,
+    const std::wstring& text,
+    int maxWidth
+) {
+    if (TextFitsForHdc(hdc, text, maxWidth)) {
+        return text;
+    }
+
+    const std::wstring ellipsis = L"...";
+
+    if (TextWidthForHdc(hdc, ellipsis) > maxWidth) {
+        return L"";
+    }
+
+    int low = 0;
+    int high = static_cast<int>(text.size());
+    int best = 0;
+
+    while (low <= high) {
+        int keep = (low + high) / 2;
+        int left = (keep + 1) / 2;
+        int right = keep - left;
+
+        if (left + right > static_cast<int>(text.size())) {
+            right = static_cast<int>(text.size()) - left;
+        }
+
+        std::wstring candidate =
+            text.substr(0, static_cast<size_t>(left)) +
+            ellipsis +
+            text.substr(text.size() - static_cast<size_t>(right));
+
+        if (TextFitsForHdc(hdc, candidate, maxWidth)) {
+            best = keep;
+            low = keep + 1;
+        }
+        else {
+            high = keep - 1;
+        }
+    }
+
+    int left = (best + 1) / 2;
+    int right = best - left;
+
+    if (left + right > static_cast<int>(text.size())) {
+        right = static_cast<int>(text.size()) - left;
+    }
+
+    return
+        text.substr(0, static_cast<size_t>(left)) +
+        ellipsis +
+        text.substr(text.size() - static_cast<size_t>(right));
+}
+
+std::wstring CompactFileNameForWidth(
+    HDC hdc,
+    const std::wstring& fileName,
+    int maxWidth
+) {
+    if (TextFitsForHdc(hdc, fileName, maxWidth)) {
+        return fileName;
+    }
+
+    const std::wstring ellipsis = L"...";
+    size_t dot = fileName.find_last_of(L'.');
+    bool hasExtension = dot != std::wstring::npos && dot > 0 && dot + 1 < fileName.size();
+
+    if (hasExtension) {
+        std::wstring stem = fileName.substr(0, dot);
+        std::wstring ext = fileName.substr(dot);
+
+        int low = 0;
+        int high = static_cast<int>(stem.size());
+        int best = -1;
+
+        while (low <= high) {
+            int keep = (low + high) / 2;
+            std::wstring candidate =
+                stem.substr(0, static_cast<size_t>(keep)) + ellipsis + ext;
+
+            if (TextFitsForHdc(hdc, candidate, maxWidth)) {
+                best = keep;
+                low = keep + 1;
+            }
+            else {
+                high = keep - 1;
+            }
+        }
+
+        if (best >= 0) {
+            return stem.substr(0, static_cast<size_t>(best)) + ellipsis + ext;
+        }
+    }
+
+    return CompactTextMiddleForWidth(hdc, fileName, maxWidth);
+}
+
+std::wstring MakeListDisplayPathForHdc(
+    HDC hdc,
+    const std::wstring& path,
+    int maxWidth
+) {
+    if (!hdc || maxWidth <= 0 || TextFitsForHdc(hdc, path, maxWidth)) {
+        return path;
+    }
+
+    std::wstring fileName = FileNameOf(path);
+
+    if (fileName.empty()) {
+        return CompactTextMiddleForWidth(hdc, path, maxWidth);
+    }
+
+    std::wstring root = DisplayRootOfPath(path);
+    std::wstring rootPrefix = RootEllipsisPrefix(root);
+    std::wstring rootCandidate = rootPrefix + fileName;
+
+    if (TextFitsForHdc(hdc, rootCandidate, maxWidth)) {
+        return rootCandidate;
+    }
+
+    int remainingForFileName = maxWidth - TextWidthForHdc(hdc, rootPrefix);
+
+    if (remainingForFileName > TextWidthForHdc(hdc, L"...")) {
+        std::wstring compactName = CompactFileNameForWidth(hdc, fileName, remainingForFileName);
+        std::wstring candidate = rootPrefix + compactName;
+
+        if (TextFitsForHdc(hdc, candidate, maxWidth)) {
+            return candidate;
+        }
+    }
+
+    std::wstring fallbackPrefix = L"...\\";
+    std::wstring fallbackCandidate = fallbackPrefix + fileName;
+
+    if (TextFitsForHdc(hdc, fallbackCandidate, maxWidth)) {
+        return fallbackCandidate;
+    }
+
+    remainingForFileName = maxWidth - TextWidthForHdc(hdc, fallbackPrefix);
+
+    if (remainingForFileName > TextWidthForHdc(hdc, L"...")) {
+        return fallbackPrefix + CompactFileNameForWidth(hdc, fileName, remainingForFileName);
+    }
+
+    return CompactFileNameForWidth(hdc, fileName, maxWidth);
+}
+
+std::wstring MakeListDisplayPath(const std::wstring& path) {
+    if (!g_list) {
+        return path;
+    }
+
+    int columnWidth = static_cast<int>(SendMessageW(g_list, LVM_GETCOLUMNWIDTH, 0, 0));
+    int maxWidth = columnWidth - S(18);
+
+    if (maxWidth <= S(24)) {
+        return path;
+    }
+
+    HDC hdc = GetDC(g_list);
+
+    if (!hdc) {
+        return path;
+    }
+
+    HFONT font = reinterpret_cast<HFONT>(SendMessageW(g_list, WM_GETFONT, 0, 0));
+    HGDIOBJ oldFont = nullptr;
+
+    if (font) {
+        oldFont = SelectObject(hdc, font);
+    }
+
+    std::wstring display = MakeListDisplayPathForHdc(hdc, path, maxWidth);
+
+    if (oldFont) {
+        SelectObject(hdc, oldFont);
+    }
+
+    ReleaseDC(g_list, hdc);
+    return display;
 }
 
 std::wstring ReplaceExtensionSimple(const std::wstring& path, const std::wstring& ext) {
@@ -3073,9 +3373,34 @@ WorkMode PreferredModeForDirectoryItems(const std::vector<FileItem>& items) {
     return MODE_UNKNOWN;
 }
 
+void UpdateListColumnWidth() {
+    if (!g_list) {
+        return;
+    }
+
+    RECT rc = {};
+
+    if (!GetClientRect(g_list, &rc)) {
+        return;
+    }
+
+    int width = rc.right - rc.left;
+
+    if (width < S(80)) {
+        width = S(80);
+    }
+
+    SendMessageW(g_list, LVM_SETCOLUMNWIDTH, 0, width);
+}
+
 void RefreshListCount() {
-    SendMessageW(g_list, LB_SETCOUNT, static_cast<WPARAM>(g_items.size()), 0);
-    InvalidateRect(g_list, nullptr, TRUE);
+    if (!g_list) {
+        return;
+    }
+
+    SendMessageW(g_list, LVM_SETITEMCOUNT, static_cast<WPARAM>(g_items.size()), 0);
+    UpdateListColumnWidth();
+    RedrawWindow(g_list, nullptr, nullptr, RDW_INVALIDATE | RDW_ERASE | RDW_UPDATENOW);
 }
 
 void AddItemsToList(
@@ -3197,18 +3522,56 @@ void AddItemsToList(
     SetStatus(msg);
 }
 
+void SetListViewSelectionState(int index, bool selected, bool focused) {
+    if (!g_list) {
+        return;
+    }
+
+    LVITEMW item = {};
+    item.stateMask = LVIS_SELECTED | LVIS_FOCUSED;
+    item.state = selected ? LVIS_SELECTED : 0;
+
+    if (focused) {
+        item.state |= LVIS_FOCUSED;
+    }
+
+    SendMessageW(g_list, LVM_SETITEMSTATE, static_cast<WPARAM>(index), reinterpret_cast<LPARAM>(&item));
+
+    if (selected && index >= 0) {
+        SendMessageW(g_list, LVM_ENSUREVISIBLE, static_cast<WPARAM>(index), FALSE);
+    }
+}
+
+void SelectAllListViewItems(HWND hwnd) {
+    if (!hwnd) {
+        return;
+    }
+
+    LVITEMW item = {};
+    item.stateMask = LVIS_SELECTED;
+    item.state = LVIS_SELECTED;
+
+    SendMessageW(hwnd, LVM_SETITEMSTATE, static_cast<WPARAM>(-1), reinterpret_cast<LPARAM>(&item));
+}
+
 void DeleteSelectedItems() {
     if (InterlockedCompareExchange(&g_scanning, 0, 0) ||
         InterlockedCompareExchange(&g_converting, 0, 0)) {
         return;
     }
 
-    int count = static_cast<int>(SendMessageW(g_list, LB_GETSELCOUNT, 0, 0));
+    int count = static_cast<int>(SendMessageW(g_list, LVM_GETSELECTEDCOUNT, 0, 0));
 
     if (count <= 0) return;
 
-    std::vector<int> indexes(count);
-    SendMessageW(g_list, LB_GETSELITEMS, count, reinterpret_cast<LPARAM>(indexes.data()));
+    std::vector<int> indexes;
+    indexes.reserve(static_cast<size_t>(count));
+
+    int index = -1;
+
+    while ((index = static_cast<int>(SendMessageW(g_list, LVM_GETNEXTITEM, static_cast<WPARAM>(index), LVNI_SELECTED))) != -1) {
+        indexes.push_back(index);
+    }
 
     const size_t itemCount = g_items.size();
 
@@ -3223,8 +3586,16 @@ void DeleteSelectedItems() {
         indexes.end()
     );
 
+    if (indexes.empty()) {
+        return;
+    }
+
     std::sort(indexes.begin(), indexes.end());
     indexes.erase(std::unique(indexes.begin(), indexes.end()), indexes.end());
+
+    int nextSelection = indexes.front();
+
+    SetListViewSelectionState(-1, false, false);
 
     size_t write = 0;
     size_t selectedPos = 0;
@@ -3249,6 +3620,14 @@ void DeleteSelectedItems() {
 
     RecomputeMode();
     RefreshListCount();
+
+    if (!g_items.empty()) {
+        if (nextSelection >= static_cast<int>(g_items.size())) {
+            nextSelection = static_cast<int>(g_items.size()) - 1;
+        }
+
+        SetListViewSelectionState(nextSelection, true, true);
+    }
 
     std::wstring msg = L"当前项目：";
     msg += std::to_wstring(g_items.size());
@@ -3292,7 +3671,7 @@ LRESULT CALLBACK ListSubclassProc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp) {
     }
 
     if (msg == WM_KEYDOWN && wp == L'A' && (GetKeyState(VK_CONTROL) & 0x8000)) {
-        SendMessageW(hwnd, LB_SETSEL, TRUE, -1);
+        SelectAllListViewItems(hwnd);
         return 0;
     }
 
@@ -3471,6 +3850,7 @@ void LayoutControls(HWND hwnd) {
     }
 
     MoveWindow(g_list, margin, y, rc.right - margin * 2, listH, TRUE);
+    UpdateListColumnWidth();
 }
 
 void UpdateFontsForAll(HWND hwnd) {
@@ -5291,13 +5671,28 @@ void CreateControls(HWND hwnd) {
 
     g_list = CreateWindowExW(
         WS_EX_CLIENTEDGE,
-        L"LISTBOX",
+        WC_LISTVIEWW,
         nullptr,
-        WS_CHILD | WS_VISIBLE | WS_VSCROLL |
-        LBS_NODATA | LBS_OWNERDRAWFIXED | LBS_EXTENDEDSEL | LBS_NOTIFY,
+        WS_CHILD | WS_VISIBLE | WS_VSCROLL | WS_TABSTOP |
+        LVS_REPORT | LVS_OWNERDATA | LVS_SHOWSELALWAYS | LVS_NOCOLUMNHEADER,
         0, 0, 0, 0,
         hwnd, reinterpret_cast<HMENU>(IDC_LIST), g_hInst, nullptr
     );
+
+    if (g_list) {
+        SetWindowTheme(g_list, L"Explorer", nullptr);
+
+        DWORD exStyle = LVS_EX_FULLROWSELECT | LVS_EX_DOUBLEBUFFER | LVS_EX_LABELTIP | LVS_EX_INFOTIP;
+        SendMessageW(g_list, LVM_SETEXTENDEDLISTVIEWSTYLE, exStyle, exStyle);
+
+        LVCOLUMNW column = {};
+        column.mask = LVCF_FMT | LVCF_WIDTH | LVCF_TEXT;
+        column.fmt = LVCFMT_LEFT;
+        column.cx = S(400);
+        column.pszText = const_cast<LPWSTR>(L"路径");
+        SendMessageW(g_list, LVM_INSERTCOLUMNW, 0, reinterpret_cast<LPARAM>(&column));
+        SendMessageW(g_list, LVM_SETITEMCOUNT, 0, 0);
+    }
 
     g_labelQuality = CreateWindowExW(
         WS_EX_TRANSPARENT,
@@ -5503,55 +5898,60 @@ LRESULT CALLBACK WndProc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp) {
         }
         break;
 
-    case WM_MEASUREITEM:
-        if (wp == IDC_LIST) {
-            MEASUREITEMSTRUCT* mi = reinterpret_cast<MEASUREITEMSTRUCT*>(lp);
-            mi->itemHeight = S(22);
-            return TRUE;
-        }
-        break;
+    case WM_NOTIFY:
+    {
+        NMHDR* hdr = reinterpret_cast<NMHDR*>(lp);
 
-    case WM_DRAWITEM:
-        if (wp == IDC_LIST) {
-            DRAWITEMSTRUCT* di = reinterpret_cast<DRAWITEMSTRUCT*>(lp);
+        if (hdr && hdr->hwndFrom == g_list && hdr->idFrom == IDC_LIST) {
+            switch (hdr->code) {
+            case LVN_GETDISPINFOW:
+            {
+                NMLVDISPINFOW* disp = reinterpret_cast<NMLVDISPINFOW*>(lp);
+                int index = disp->item.iItem;
 
-            if (di->itemID == static_cast<UINT>(-1) || di->itemID >= g_items.size()) {
-                return TRUE;
+                if ((disp->item.mask & LVIF_TEXT) &&
+                    disp->item.pszText &&
+                    disp->item.cchTextMax > 0 &&
+                    disp->item.iSubItem == 0 &&
+                    index >= 0 &&
+                    static_cast<size_t>(index) < g_items.size()) {
+                    std::wstring displayPath = MakeListDisplayPath(g_items[index].path);
+                    lstrcpynW(disp->item.pszText, displayPath.c_str(), disp->item.cchTextMax);
+                }
+
+                return 0;
             }
 
-            bool selected = (di->itemState & ODS_SELECTED) != 0;
+            case LVN_GETINFOTIPW:
+            {
+                NMLVGETINFOTIPW* tip = reinterpret_cast<NMLVGETINFOTIPW*>(lp);
+                int index = tip->iItem;
 
-            COLORREF bg = GetSysColor(selected ? COLOR_HIGHLIGHT : COLOR_WINDOW);
-            COLORREF fg = GetSysColor(selected ? COLOR_HIGHLIGHTTEXT : COLOR_WINDOWTEXT);
+                if (tip->pszText &&
+                    tip->cchTextMax > 0 &&
+                    index >= 0 &&
+                    static_cast<size_t>(index) < g_items.size()) {
+                    lstrcpynW(tip->pszText, g_items[index].path.c_str(), tip->cchTextMax);
+                }
 
-            HBRUSH brush = CreateSolidBrush(bg);
-            FillRect(di->hDC, &di->rcItem, brush);
-            DeleteObject(brush);
-
-            SetBkMode(di->hDC, TRANSPARENT);
-            SetTextColor(di->hDC, fg);
-
-            RECT textRc = di->rcItem;
-            textRc.left += S(6);
-            textRc.right -= S(6);
-
-            std::wstring text = g_items[di->itemID].path;
-
-            DrawTextW(
-                di->hDC,
-                text.c_str(),
-                -1,
-                &textRc,
-                DT_SINGLELINE | DT_VCENTER | DT_PATH_ELLIPSIS | DT_NOPREFIX
-            );
-
-            if (di->itemState & ODS_FOCUS) {
-                DrawFocusRect(di->hDC, &di->rcItem);
+                return 0;
             }
 
-            return TRUE;
+            case LVN_ITEMCHANGING:
+                if (IsListReadOnlyMode()) {
+                    NMLISTVIEW* listView = reinterpret_cast<NMLISTVIEW*>(lp);
+
+                    if ((listView->uChanged & LVIF_STATE) &&
+                        ((listView->uNewState ^ listView->uOldState) & (LVIS_SELECTED | LVIS_FOCUSED))) {
+                        return TRUE;
+                    }
+                }
+                break;
+            }
         }
+
         break;
+    }
 
     case WM_APP_ADD_BATCH:
     {
@@ -5927,7 +6327,7 @@ int APIENTRY wWinMain(HINSTANCE hInstance, HINSTANCE, LPWSTR, int nCmdShow) {
 
     INITCOMMONCONTROLSEX icc = {};
     icc.dwSize = sizeof(icc);
-    icc.dwICC = ICC_BAR_CLASSES | ICC_PROGRESS_CLASS | ICC_STANDARD_CLASSES;
+    icc.dwICC = ICC_BAR_CLASSES | ICC_PROGRESS_CLASS | ICC_STANDARD_CLASSES | ICC_LISTVIEW_CLASSES;
     InitCommonControlsEx(&icc);
 
     WNDCLASSW wc = {};
