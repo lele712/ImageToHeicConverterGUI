@@ -332,8 +332,6 @@ void CloseHandleIfValid(HANDLE& h) {
 
 CRITICAL_SECTION g_debugLogLock = {};
 INIT_ONCE g_debugLogInitOnce = INIT_ONCE_STATIC_INIT;
-std::wstring g_debugLogPath;
-
 BOOL CALLBACK InitDebugLogOnce(
     PINIT_ONCE,
     PVOID,
@@ -515,70 +513,6 @@ std::string DebugWideToUtf8(const std::wstring& s) {
     }
 
     return out;
-}
-
-std::wstring DebugJoinPathSimple(const std::wstring& dir, const std::wstring& name) {
-    if (dir.empty()) {
-        return name;
-    }
-
-    if (dir.back() == L'\\' || dir.back() == L'/') {
-        return dir + name;
-    }
-
-    return dir + L"\\" + name;
-}
-
-void DebugAppendLineToFileLocked(const std::wstring& line) {
-    if (g_debugLogPath.empty()) {
-        return;
-    }
-
-    HANDLE h = CreateFileW(
-        g_debugLogPath.c_str(),
-        FILE_APPEND_DATA,
-        FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE,
-        nullptr,
-        OPEN_ALWAYS,
-        FILE_ATTRIBUTE_NORMAL,
-        nullptr
-    );
-
-    if (h == INVALID_HANDLE_VALUE) {
-        return;
-    }
-
-    LARGE_INTEGER size = {};
-
-    if (GetFileSizeEx(h, &size) && size.QuadPart == 0) {
-        static const unsigned char bom[] = { 0xEF, 0xBB, 0xBF };
-        DWORD written = 0;
-        WriteFile(h, bom, static_cast<DWORD>(sizeof(bom)), &written, nullptr);
-    }
-
-    std::wstring withNewLine = line;
-    withNewLine += L"\r\n";
-
-    std::string utf8 = DebugWideToUtf8(withNewLine);
-
-    if (!utf8.empty()) {
-        const char* p = utf8.data();
-        size_t remaining = utf8.size();
-
-        while (remaining > 0) {
-            DWORD chunk = remaining > 0x40000000u ? 0x40000000u : static_cast<DWORD>(remaining);
-            DWORD written = 0;
-
-            if (!WriteFile(h, p, chunk, &written, nullptr) || written != chunk) {
-                break;
-            }
-
-            p += written;
-            remaining -= written;
-        }
-    }
-
-    CloseHandle(h);
 }
 
 void DebugLogLine(const wchar_t* format, ...);
@@ -2269,14 +2203,6 @@ void AppendJpegApp1Segment(
     out.insert(out.end(), payload.begin(), payload.end());
 }
 
-void AppendJpegMetadataSegments(
-    std::vector<uint8_t>& out,
-    const ImageMetadata& metadata
-) {
-    AppendJpegApp1Segment(out, metadata.jpegExifPayload);
-    AppendJpegApp1Segment(out, metadata.jpegXmpPayload);
-}
-
 bool HasInsertableJpegMetadata(const ImageMetadata& metadata) {
     return
         (!metadata.jpegExifPayload.empty() && metadata.jpegExifPayload.size() <= 65533u) ||
@@ -2696,6 +2622,762 @@ bool ApplyX265SettingsFromQuality(
         SetX265StringParameter(encoder, "ref", ref);
 }
 
+
+double IccS15Fixed16ToDouble(uint32_t raw) {
+    return static_cast<double>(static_cast<int32_t>(raw)) / 65536.0;
+}
+
+bool IccGetTagData(
+    const std::vector<uint8_t>& icc,
+    const char signature[4],
+    const uint8_t** data,
+    size_t* size
+) {
+    if (data) {
+        *data = nullptr;
+    }
+
+    if (size) {
+        *size = 0;
+    }
+
+    if (!signature || !data || !size || icc.size() < 132) {
+        return false;
+    }
+
+    uint32_t tagCount = ReadBE32At(icc.data() + 128);
+    size_t tableOffset = 132;
+    size_t recordSize = 12;
+
+    if (tagCount > (icc.size() - tableOffset) / recordSize) {
+        return false;
+    }
+
+    for (uint32_t i = 0; i < tagCount; ++i) {
+        const uint8_t* record = icc.data() + tableOffset + static_cast<size_t>(i) * recordSize;
+
+        if (std::memcmp(record, signature, 4) != 0) {
+            continue;
+        }
+
+        uint32_t offset = ReadBE32At(record + 4);
+        uint32_t bytes = ReadBE32At(record + 8);
+
+        if (offset > icc.size() || bytes > icc.size() - offset) {
+            return false;
+        }
+
+        *data = icc.data() + offset;
+        *size = bytes;
+        return true;
+    }
+
+    return false;
+}
+
+bool IccReadXyzTag(
+    const std::vector<uint8_t>& icc,
+    const char signature[4],
+    double& x,
+    double& y,
+    double& z
+) {
+    x = 0.0;
+    y = 0.0;
+    z = 0.0;
+
+    const uint8_t* data = nullptr;
+    size_t size = 0;
+
+    if (!IccGetTagData(icc, signature, &data, &size) || !data || size < 20) {
+        return false;
+    }
+
+    if (std::memcmp(data, "XYZ ", 4) != 0) {
+        return false;
+    }
+
+    x = IccS15Fixed16ToDouble(ReadBE32At(data + 8));
+    y = IccS15Fixed16ToDouble(ReadBE32At(data + 12));
+    z = IccS15Fixed16ToDouble(ReadBE32At(data + 16));
+    return true;
+}
+
+bool NearlyEqualDouble(double a, double b, double tolerance) {
+    double d = a - b;
+    if (d < 0.0) {
+        d = -d;
+    }
+
+    return d <= tolerance;
+}
+
+
+struct RgbChromaticities {
+    double rx = 0.0;
+    double ry = 0.0;
+    double gx = 0.0;
+    double gy = 0.0;
+    double bx = 0.0;
+    double by = 0.0;
+};
+
+bool XyzToXy(double x, double y, double z, double& outX, double& outY) {
+    outX = 0.0;
+    outY = 0.0;
+
+    double sum = x + y + z;
+
+    if (sum <= 0.0) {
+        return false;
+    }
+
+    outX = x / sum;
+    outY = y / sum;
+    return true;
+}
+
+bool IccReadRgbChromaticities(
+    const std::vector<uint8_t>& icc,
+    RgbChromaticities& c
+) {
+    c = RgbChromaticities();
+
+    double rx = 0.0;
+    double ry = 0.0;
+    double rz = 0.0;
+    double gx = 0.0;
+    double gy = 0.0;
+    double gz = 0.0;
+    double bx = 0.0;
+    double by = 0.0;
+    double bz = 0.0;
+
+    if (!IccReadXyzTag(icc, "rXYZ", rx, ry, rz) ||
+        !IccReadXyzTag(icc, "gXYZ", gx, gy, gz) ||
+        !IccReadXyzTag(icc, "bXYZ", bx, by, bz)) {
+        return false;
+    }
+
+    return
+        XyzToXy(rx, ry, rz, c.rx, c.ry) &&
+        XyzToXy(gx, gy, gz, c.gx, c.gy) &&
+        XyzToXy(bx, by, bz, c.bx, c.by);
+}
+
+bool ChromaticityPairNear(
+    double ax,
+    double ay,
+    double bx,
+    double by,
+    double tolerance
+) {
+    return NearlyEqualDouble(ax, bx, tolerance) && NearlyEqualDouble(ay, by, tolerance);
+}
+
+bool RgbChromaticitiesNear(
+    const RgbChromaticities& c,
+    double rx,
+    double ry,
+    double gx,
+    double gy,
+    double bx,
+    double by,
+    double tolerance
+) {
+    return
+        ChromaticityPairNear(c.rx, c.ry, rx, ry, tolerance) &&
+        ChromaticityPairNear(c.gx, c.gy, gx, gy, tolerance) &&
+        ChromaticityPairNear(c.bx, c.by, bx, by, tolerance);
+}
+
+bool MatchRgbChromaticitiesToNclxPrimaries(
+    const RgbChromaticities& c,
+    enum heif_color_primaries& primaries
+) {
+    const double tolerance = 0.01;
+
+    if (RgbChromaticitiesNear(c, 0.680, 0.320, 0.265, 0.690, 0.150, 0.060, tolerance)) {
+        primaries = static_cast<enum heif_color_primaries>(12);  // SMPTE EG 432-1 / Display P3
+        return true;
+    }
+
+    if (RgbChromaticitiesNear(c, 0.640, 0.330, 0.300, 0.600, 0.150, 0.060, tolerance)) {
+        primaries = static_cast<enum heif_color_primaries>(1);   // BT.709 / sRGB
+        return true;
+    }
+
+    if (RgbChromaticitiesNear(c, 0.708, 0.292, 0.170, 0.797, 0.131, 0.046, tolerance)) {
+        primaries = static_cast<enum heif_color_primaries>(9);   // BT.2020
+        return true;
+    }
+
+    return false;
+}
+
+struct HeifNclxSpec {
+    enum heif_color_primaries colorPrimaries;
+    enum heif_transfer_characteristics transferCharacteristics;
+    enum heif_matrix_coefficients matrixCoefficients;
+    uint8_t fullRangeFlag;
+};
+
+HeifNclxSpec MakeFallbackHeifNclxSpec() {
+    HeifNclxSpec spec = {};
+    spec.colorPrimaries = static_cast<enum heif_color_primaries>(1);
+    spec.transferCharacteristics = static_cast<enum heif_transfer_characteristics>(13);
+    spec.matrixCoefficients = static_cast<enum heif_matrix_coefficients>(1);
+    spec.fullRangeFlag = 1;
+    return spec;
+}
+
+enum heif_matrix_coefficients SelectYcbcrMatrixForOutput(
+    enum heif_color_primaries primaries,
+    enum heif_matrix_coefficients sourceMatrix
+) {
+    int sourceMatrixValue = static_cast<int>(sourceMatrix);
+
+    if (sourceMatrixValue != 0 && sourceMatrixValue != 2) {
+        return sourceMatrix;
+    }
+
+    int primariesValue = static_cast<int>(primaries);
+
+    if (primariesValue == 9) {
+        return static_cast<enum heif_matrix_coefficients>(9);
+    }
+
+    return static_cast<enum heif_matrix_coefficients>(1);
+}
+
+bool ExtractPngCicpSpec(
+    const std::wstring& path,
+    HeifNclxSpec& spec
+) {
+    spec = HeifNclxSpec();
+
+    if (GetExtLower(path) != L".png") {
+        return false;
+    }
+
+    std::vector<uint8_t> file;
+
+    if (!ReadWholeFileBytes(path, file) || file.size() < 12) {
+        return false;
+    }
+
+    static const uint8_t kPngSignature[] = {
+        0x89, 'P', 'N', 'G', '\r', '\n', 0x1A, '\n'
+    };
+
+    if (file.size() < sizeof(kPngSignature) ||
+        std::memcmp(file.data(), kPngSignature, sizeof(kPngSignature)) != 0) {
+        return false;
+    }
+
+    size_t p = sizeof(kPngSignature);
+
+    while (p + 12 <= file.size()) {
+        uint32_t length = ReadBE32At(file.data() + p);
+        const uint8_t* type = file.data() + p + 4;
+        size_t payload = p + 8;
+        size_t chunkEnd = payload + static_cast<size_t>(length);
+
+        if (chunkEnd + 4 > file.size() || chunkEnd < payload) {
+            break;
+        }
+
+        if (std::memcmp(type, "cICP", 4) == 0 && length >= 4) {
+            spec.colorPrimaries = static_cast<enum heif_color_primaries>(file[payload]);
+            spec.transferCharacteristics = static_cast<enum heif_transfer_characteristics>(file[payload + 1]);
+            spec.matrixCoefficients = SelectYcbcrMatrixForOutput(
+                spec.colorPrimaries,
+                static_cast<enum heif_matrix_coefficients>(file[payload + 2])
+            );
+            spec.fullRangeFlag = file[payload + 3] ? 1 : 0;
+            return true;
+        }
+
+        if (std::memcmp(type, "IEND", 4) == 0) {
+            break;
+        }
+
+        p = chunkEnd + 4;
+    }
+
+    return false;
+}
+
+bool MakeHeifNclxSpecFromIcc(
+    const std::vector<uint8_t>& icc,
+    HeifNclxSpec& spec
+) {
+    spec = HeifNclxSpec();
+
+    if (icc.empty()) {
+        return false;
+    }
+
+    RgbChromaticities chroma;
+
+    if (!IccReadRgbChromaticities(icc, chroma) ||
+        !MatchRgbChromaticitiesToNclxPrimaries(chroma, spec.colorPrimaries)) {
+        return false;
+    }
+
+    spec.transferCharacteristics = static_cast<enum heif_transfer_characteristics>(13);
+    spec.matrixCoefficients = SelectYcbcrMatrixForOutput(
+        spec.colorPrimaries,
+        static_cast<enum heif_matrix_coefficients>(0)
+    );
+    spec.fullRangeFlag = 1;
+    return true;
+}
+
+HeifNclxSpec MakeHeifNclxSpecFromSource(
+    const std::wstring& inputPath,
+    const std::vector<uint8_t>& icc
+) {
+    HeifNclxSpec spec = {};
+
+    if (ExtractPngCicpSpec(inputPath, spec)) {
+        return spec;
+    }
+
+    if (MakeHeifNclxSpecFromIcc(icc, spec)) {
+        return spec;
+    }
+
+    return MakeFallbackHeifNclxSpec();
+}
+
+struct heif_error CreateHeifNclxColorProfile(
+    const HeifNclxSpec& spec,
+    struct heif_color_profile_nclx** outProfile
+) {
+    if (outProfile) {
+        *outProfile = nullptr;
+    }
+
+    if (!outProfile) {
+        struct heif_error e = {
+            heif_error_Encoding_error,
+            heif_suberror_Unspecified,
+            "invalid NCLX output pointer"
+        };
+        return e;
+    }
+
+    struct heif_color_profile_nclx* nclx = heif_nclx_color_profile_alloc();
+
+    if (!nclx) {
+        struct heif_error e = {
+            heif_error_Memory_allocation_error,
+            heif_suberror_Unspecified,
+            "heif_nclx_color_profile_alloc failed"
+        };
+        return e;
+    }
+
+    nclx->version = 1;
+    nclx->color_primaries = spec.colorPrimaries;
+    nclx->transfer_characteristics = spec.transferCharacteristics;
+    nclx->matrix_coefficients = spec.matrixCoefficients;
+    nclx->full_range_flag = spec.fullRangeFlag;
+
+    *outProfile = nclx;
+
+    struct heif_error ok = {
+        heif_error_Ok,
+        heif_suberror_Unspecified,
+        ""
+    };
+    return ok;
+}
+
+bool ApplyX265ColorDescriptionFromNclx(
+    struct heif_encoder* encoder,
+    const struct heif_color_profile_nclx* nclx
+) {
+    if (!encoder || !nclx) {
+        return false;
+    }
+
+    std::string colorPrimaries = std::to_string(static_cast<int>(nclx->color_primaries));
+    std::string transfer = std::to_string(static_cast<int>(nclx->transfer_characteristics));
+    std::string matrix = std::to_string(static_cast<int>(nclx->matrix_coefficients));
+
+    return
+        SetX265StringParameter(encoder, "colorprim", colorPrimaries.c_str()) &&
+        SetX265StringParameter(encoder, "transfer", transfer.c_str()) &&
+        SetX265StringParameter(encoder, "colormatrix", matrix.c_str()) &&
+        SetX265StringParameter(encoder, "range", nclx->full_range_flag ? "full" : "limited");
+}
+
+
+
+uint32_t ReadBE32FromVector(const std::vector<uint8_t>& data, size_t pos) {
+    if (pos + 4 > data.size()) {
+        return 0;
+    }
+
+    return
+        (static_cast<uint32_t>(data[pos]) << 24) |
+        (static_cast<uint32_t>(data[pos + 1]) << 16) |
+        (static_cast<uint32_t>(data[pos + 2]) << 8) |
+        static_cast<uint32_t>(data[pos + 3]);
+}
+
+uint64_t ReadBEIntegerFromVector(const std::vector<uint8_t>& data, size_t pos, int bytes) {
+    if (bytes <= 0) {
+        return 0;
+    }
+
+    if (bytes > 8 || pos + static_cast<size_t>(bytes) > data.size()) {
+        return 0;
+    }
+
+    uint64_t v = 0;
+
+    for (int i = 0; i < bytes; ++i) {
+        v = (v << 8) | data[pos + static_cast<size_t>(i)];
+    }
+
+    return v;
+}
+
+void WriteBE32ToVector(std::vector<uint8_t>& data, size_t pos, uint32_t value) {
+    if (pos + 4 > data.size()) {
+        return;
+    }
+
+    data[pos] = static_cast<uint8_t>((value >> 24) & 0xff);
+    data[pos + 1] = static_cast<uint8_t>((value >> 16) & 0xff);
+    data[pos + 2] = static_cast<uint8_t>((value >> 8) & 0xff);
+    data[pos + 3] = static_cast<uint8_t>(value & 0xff);
+}
+
+void WriteBEIntegerToVector(std::vector<uint8_t>& data, size_t pos, int bytes, uint64_t value) {
+    if (bytes <= 0 || bytes > 8 || pos + static_cast<size_t>(bytes) > data.size()) {
+        return;
+    }
+
+    for (int i = bytes - 1; i >= 0; --i) {
+        data[pos + static_cast<size_t>(i)] = static_cast<uint8_t>(value & 0xff);
+        value >>= 8;
+    }
+}
+
+bool BoxTypeEquals(const std::vector<uint8_t>& data, size_t boxStart, const char type[4]) {
+    return
+        boxStart + 8 <= data.size() &&
+        data[boxStart + 4] == static_cast<uint8_t>(type[0]) &&
+        data[boxStart + 5] == static_cast<uint8_t>(type[1]) &&
+        data[boxStart + 6] == static_cast<uint8_t>(type[2]) &&
+        data[boxStart + 7] == static_cast<uint8_t>(type[3]);
+}
+
+bool FindChildBox(
+    const std::vector<uint8_t>& data,
+    size_t rangeStart,
+    size_t rangeEnd,
+    const char type[4],
+    size_t& boxStart,
+    size_t& boxEnd
+) {
+    boxStart = 0;
+    boxEnd = 0;
+
+    size_t pos = rangeStart;
+
+    while (pos + 8 <= rangeEnd && pos + 8 <= data.size()) {
+        uint32_t size32 = ReadBE32FromVector(data, pos);
+
+        if (size32 < 8) {
+            break;
+        }
+
+        size_t end = pos + static_cast<size_t>(size32);
+
+        if (end <= pos || end > rangeEnd || end > data.size()) {
+            break;
+        }
+
+        if (BoxTypeEquals(data, pos, type)) {
+            boxStart = pos;
+            boxEnd = end;
+            return true;
+        }
+
+        pos = end;
+    }
+
+    return false;
+}
+
+bool AddToBoxSize32(std::vector<uint8_t>& data, size_t boxStart, uint32_t delta) {
+    if (boxStart + 8 > data.size()) {
+        return false;
+    }
+
+    uint32_t size32 = ReadBE32FromVector(data, boxStart);
+
+    if (size32 < 8 || size32 > 0xffffffffu - delta) {
+        return false;
+    }
+
+    WriteBE32ToVector(data, boxStart, size32 + delta);
+    return true;
+}
+
+bool PatchIlocOffsetsForInsertedBytes(
+    std::vector<uint8_t>& data,
+    size_t ilocStart,
+    size_t ilocEnd,
+    size_t insertionPoint,
+    uint64_t delta
+) {
+    if (ilocStart + 16 > data.size() || ilocEnd > data.size() || ilocStart + 12 > ilocEnd) {
+        return false;
+    }
+
+    size_t p = ilocStart + 8;
+    uint8_t version = data[p];
+    p += 4;
+
+    if (p >= ilocEnd) {
+        return false;
+    }
+
+    uint8_t sizeByte = data[p++];
+    int offsetSize = (sizeByte >> 4) & 0x0f;
+    int lengthSize = sizeByte & 0x0f;
+    int baseOffsetSize = 0;
+    int indexSize = 0;
+
+    if (version == 1 || version == 2) {
+        if (p >= ilocEnd) {
+            return false;
+        }
+
+        uint8_t sizeByte2 = data[p++];
+        baseOffsetSize = (sizeByte2 >> 4) & 0x0f;
+        indexSize = sizeByte2 & 0x0f;
+    }
+    else if (version == 0) {
+        if (p >= ilocEnd) {
+            return false;
+        }
+
+        uint8_t sizeByte2 = data[p++];
+        baseOffsetSize = (sizeByte2 >> 4) & 0x0f;
+    }
+    else {
+        return true;
+    }
+
+    uint32_t itemCount = 0;
+
+    if (version < 2) {
+        if (p + 2 > ilocEnd) return false;
+        itemCount = static_cast<uint32_t>(ReadBEIntegerFromVector(data, p, 2));
+        p += 2;
+    }
+    else {
+        if (p + 4 > ilocEnd) return false;
+        itemCount = ReadBE32FromVector(data, p);
+        p += 4;
+    }
+
+    for (uint32_t item = 0; item < itemCount; ++item) {
+        if (version < 2) {
+            if (p + 2 > ilocEnd) return false;
+            p += 2;
+        }
+        else {
+            if (p + 4 > ilocEnd) return false;
+            p += 4;
+        }
+
+        uint16_t constructionMethod = 0;
+
+        if (version == 1 || version == 2) {
+            if (p + 2 > ilocEnd) return false;
+            constructionMethod = static_cast<uint16_t>(ReadBEIntegerFromVector(data, p, 2) & 0x000f);
+            p += 2;
+        }
+
+        if (p + 2 > ilocEnd) return false;
+        p += 2;
+
+        size_t baseOffsetPos = p;
+        uint64_t baseOffset = ReadBEIntegerFromVector(data, p, baseOffsetSize);
+        p += static_cast<size_t>(baseOffsetSize);
+
+        if (p + 2 > ilocEnd) return false;
+        uint32_t extentCount = static_cast<uint32_t>(ReadBEIntegerFromVector(data, p, 2));
+        p += 2;
+
+        bool baseOffsetAdjusted = false;
+
+        if (constructionMethod == 0 && baseOffsetSize > 0 && baseOffset >= static_cast<uint64_t>(insertionPoint)) {
+            WriteBEIntegerToVector(data, baseOffsetPos, baseOffsetSize, baseOffset + delta);
+            baseOffsetAdjusted = true;
+        }
+
+        for (uint32_t extent = 0; extent < extentCount; ++extent) {
+            if ((version == 1 || version == 2) && indexSize > 0) {
+                if (p + static_cast<size_t>(indexSize) > ilocEnd) return false;
+                p += static_cast<size_t>(indexSize);
+            }
+
+            size_t extentOffsetPos = p;
+            uint64_t extentOffset = ReadBEIntegerFromVector(data, p, offsetSize);
+            p += static_cast<size_t>(offsetSize);
+
+            if (p + static_cast<size_t>(lengthSize) > ilocEnd) return false;
+            p += static_cast<size_t>(lengthSize);
+
+            if (constructionMethod == 0 && !baseOffsetAdjusted && offsetSize > 0 &&
+                extentOffset >= static_cast<uint64_t>(insertionPoint)) {
+                WriteBEIntegerToVector(data, extentOffsetPos, offsetSize, extentOffset + delta);
+            }
+        }
+    }
+
+    return true;
+}
+
+bool PatchHeifPixiDepthToThreeChannels(std::vector<uint8_t>& fileBytes, std::wstring& detail) {
+    detail.clear();
+
+    size_t metaStart = 0;
+    size_t metaEnd = 0;
+
+    if (!FindChildBox(fileBytes, 0, fileBytes.size(), "meta", metaStart, metaEnd)) {
+        detail = L"找不到 meta box";
+        return false;
+    }
+
+    if (metaStart + 12 > metaEnd) {
+        detail = L"meta box 过短";
+        return false;
+    }
+
+    size_t metaChildrenStart = metaStart + 12;
+
+    size_t ilocStart = 0;
+    size_t ilocEnd = 0;
+    bool hasIloc = FindChildBox(fileBytes, metaChildrenStart, metaEnd, "iloc", ilocStart, ilocEnd);
+
+    size_t iprpStart = 0;
+    size_t iprpEnd = 0;
+
+    if (!FindChildBox(fileBytes, metaChildrenStart, metaEnd, "iprp", iprpStart, iprpEnd)) {
+        detail = L"找不到 iprp box";
+        return false;
+    }
+
+    size_t ipcoStart = 0;
+    size_t ipcoEnd = 0;
+
+    if (!FindChildBox(fileBytes, iprpStart + 8, iprpEnd, "ipco", ipcoStart, ipcoEnd)) {
+        detail = L"找不到 ipco box";
+        return false;
+    }
+
+    size_t pixiStart = 0;
+    size_t pixiEnd = 0;
+
+    if (!FindChildBox(fileBytes, ipcoStart + 8, ipcoEnd, "pixi", pixiStart, pixiEnd)) {
+        detail = L"找不到 pixi box";
+        return false;
+    }
+
+    uint32_t pixiSize = ReadBE32FromVector(fileBytes, pixiStart);
+
+    if (pixiSize < 10 || pixiStart + pixiSize > fileBytes.size()) {
+        detail = L"pixi box 尺寸异常";
+        return false;
+    }
+
+    // HEIF 的 pixi 属性常见结构是 size/type 后直接跟 num_channels 和 bits_per_channel。
+    // 部分实现会按 FullBox 风格多出 version/flags。这里同时兼容两种布局。
+    size_t channelCountPos = pixiStart + 8;
+    size_t firstDepthPos = pixiStart + 9;
+
+    if (fileBytes[channelCountPos] != 1 && pixiSize >= 14 && pixiStart + 14 <= pixiEnd) {
+        channelCountPos = pixiStart + 12;
+        firstDepthPos = pixiStart + 13;
+    }
+
+    if (firstDepthPos >= pixiEnd) {
+        detail = L"pixi box 内容过短";
+        return false;
+    }
+
+    uint8_t channelCount = fileBytes[channelCountPos];
+    uint8_t firstDepth = fileBytes[firstDepthPos];
+
+    if (channelCount == 3) {
+        detail = L"pixi 已经是 3 个通道";
+        return true;
+    }
+
+    if (channelCount != 1 || firstDepth == 0) {
+        detail = L"pixi 不是预期的单通道位深结构";
+        return false;
+    }
+
+    const uint32_t delta = 2;
+    size_t insertionPoint = firstDepthPos + 1;
+
+    if (hasIloc && !PatchIlocOffsetsForInsertedBytes(fileBytes, ilocStart, ilocEnd, insertionPoint, delta)) {
+        detail = L"更新 iloc 偏移失败";
+        return false;
+    }
+
+    if (!AddToBoxSize32(fileBytes, pixiStart, delta) ||
+        !AddToBoxSize32(fileBytes, ipcoStart, delta) ||
+        !AddToBoxSize32(fileBytes, iprpStart, delta) ||
+        !AddToBoxSize32(fileBytes, metaStart, delta)) {
+        detail = L"更新 box 尺寸失败";
+        return false;
+    }
+
+    fileBytes[channelCountPos] = 3;
+    fileBytes.insert(fileBytes.begin() + static_cast<ptrdiff_t>(insertionPoint), 2, firstDepth);
+    detail = L"已将 pixi 从 1x 位深修正为 3x 位深";
+    return true;
+}
+
+bool PatchHeifFilePixiDepthToThreeChannels(const std::wstring& path, std::wstring& detail) {
+    detail.clear();
+
+    std::vector<uint8_t> fileBytes;
+
+    if (!ReadWholeFileBytes(path, fileBytes)) {
+        detail = L"读取 HEIC 文件失败";
+        return false;
+    }
+
+    if (fileBytes.size() < 32) {
+        detail = L"HEIC 文件过短";
+        return false;
+    }
+
+    if (!PatchHeifPixiDepthToThreeChannels(fileBytes, detail)) {
+        return false;
+    }
+
+    if (!WriteWholeFileBytes(path, fileBytes)) {
+        detail = L"写回 HEIC 文件失败";
+        return false;
+    }
+
+    return true;
+}
+
 struct HeifHandleFileWriter {
     HANDLE file = INVALID_HANDLE_VALUE;
 };
@@ -2852,6 +3534,8 @@ int ConvertToHeicByLibheif(
     std::vector<uint8_t> icc;
     ExtractIccProfile(factory, frameDecode.Get(), icc);
 
+    HeifNclxSpec colorSpec = MakeHeifNclxSpecFromSource(inputPath, icc);
+
     ImageMetadata metadata;
     ExtractPortableMetadata(inputPath, metadata);
 
@@ -2907,7 +3591,7 @@ int ConvertToHeicByLibheif(
     if (!HeifErrorOk(err) || !image) {
         heif_encoder_release(encoder);
         heif_context_free(ctx);
-        return DebugReturnHeif(L"创建 HEIF 图像", inputPath, outputPath, 121, err);
+        return DebugReturnHeif(L"创建 HEIF RGB 图像", inputPath, outputPath, 121, err);
     }
 
     err = heif_image_add_plane(
@@ -2922,7 +3606,7 @@ int ConvertToHeicByLibheif(
         heif_image_release(image);
         heif_encoder_release(encoder);
         heif_context_free(ctx);
-        return DebugReturnHeif(L"创建 HEIF 图像平面", inputPath, outputPath, 121, err);
+        return DebugReturnHeif(L"创建 HEIF RGB 图像平面", inputPath, outputPath, 121, err);
     }
 
     int heifStride = 0;
@@ -2932,7 +3616,7 @@ int ConvertToHeicByLibheif(
         heif_image_release(image);
         heif_encoder_release(encoder);
         heif_context_free(ctx);
-        return DebugReturnFailure(L"获取 HEIF 图像平面", inputPath, outputPath, 121, L"heif_image_get_plane 返回无效平面或 stride 不足");
+        return DebugReturnFailure(L"获取 HEIF RGB 图像平面", inputPath, outputPath, 121, L"heif_image_get_plane 返回无效平面或 stride 不足");
     }
 
     for (UINT y = 0; y < height; ++y) {
@@ -2943,20 +3627,64 @@ int ConvertToHeicByLibheif(
         );
     }
 
-    if (!icc.empty()) {
-        heif_image_set_raw_color_profile(image, "prof", icc.data(), icc.size());
+    struct heif_color_profile_nclx* nclxProfile = nullptr;
+    err = CreateHeifNclxColorProfile(colorSpec, &nclxProfile);
+
+    if (!HeifErrorOk(err) || !nclxProfile) {
+        heif_image_release(image);
+        heif_encoder_release(encoder);
+        heif_context_free(ctx);
+        return DebugReturnHeif(L"创建 HEIC nclx 色彩描述", inputPath, outputPath, 108, err);
     }
 
+    err = heif_image_set_nclx_color_profile(image, nclxProfile);
+
+    if (!HeifErrorOk(err)) {
+        heif_nclx_color_profile_free(nclxProfile);
+        heif_image_release(image);
+        heif_encoder_release(encoder);
+        heif_context_free(ctx);
+        return DebugReturnHeif(L"设置 HEIC nclx 色彩描述", inputPath, outputPath, 108, err);
+    }
+
+    if (!ApplyX265ColorDescriptionFromNclx(encoder, nclxProfile)) {
+        heif_nclx_color_profile_free(nclxProfile);
+        heif_image_release(image);
+        heif_encoder_release(encoder);
+        heif_context_free(ctx);
+        return DebugReturnFailure(L"设置 x265 色彩参数", inputPath, outputPath, 108, L"无法设置 colorprim/transfer/colormatrix/range");
+    }
+
+    // HEIF/libheif 的图像级颜色配置和编码选项都显式写入 nclx。
+    // 同时设置 x265 VUI 色彩参数，避免解码器只依赖缺省矩阵或缺省范围。
+
     if (IsCancelRequested(cancelEvent)) {
+        heif_nclx_color_profile_free(nclxProfile);
         heif_image_release(image);
         heif_encoder_release(encoder);
         heif_context_free(ctx);
         return 130;
     }
 
-    struct heif_image_handle* encodedHandle = nullptr;
-    err = heif_context_encode_image(ctx, image, encoder, nullptr, &encodedHandle);
+    struct heif_encoding_options* encodingOptions = heif_encoding_options_alloc();
 
+    if (!encodingOptions) {
+        heif_nclx_color_profile_free(nclxProfile);
+        heif_image_release(image);
+        heif_encoder_release(encoder);
+        heif_context_free(ctx);
+        return DebugReturnFailure(L"创建 HEIC 编码选项", inputPath, outputPath, 121, L"heif_encoding_options_alloc 返回空指针");
+    }
+
+#if LIBHEIF_HAVE_VERSION(1, 11, 0)
+    encodingOptions->output_nclx_profile = nclxProfile;
+#endif
+
+    struct heif_image_handle* encodedHandle = nullptr;
+    err = heif_context_encode_image(ctx, image, encoder, encodingOptions, &encodedHandle);
+
+    heif_encoding_options_free(encodingOptions);
+    heif_nclx_color_profile_free(nclxProfile);
     heif_image_release(image);
     heif_encoder_release(encoder);
 
@@ -2970,22 +3698,46 @@ int ConvertToHeicByLibheif(
     }
 
     if (encodedHandle && metadata.HasHeifMetadata()) {
-        if (!metadata.heifExif.empty() && metadata.heifExif.size() <= static_cast<size_t>(INT_MAX)) {
-            heif_context_add_exif_metadata(
+        if (!metadata.heifExif.empty()) {
+            if (metadata.heifExif.size() > static_cast<size_t>(INT_MAX)) {
+                heif_image_handle_release(encodedHandle);
+                heif_context_free(ctx);
+                return DebugReturnFailure(L"写入 HEIC EXIF 元数据", inputPath, outputPath, 111, L"EXIF 元数据超过 INT_MAX");
+            }
+
+            err = heif_context_add_exif_metadata(
                 ctx,
                 encodedHandle,
                 metadata.heifExif.data(),
                 static_cast<int>(metadata.heifExif.size())
             );
+
+            if (!HeifErrorOk(err)) {
+                heif_image_handle_release(encodedHandle);
+                heif_context_free(ctx);
+                return DebugReturnHeif(L"写入 HEIC EXIF 元数据", inputPath, outputPath, 111, err);
+            }
         }
 
-        if (!metadata.heifXmp.empty() && metadata.heifXmp.size() <= static_cast<size_t>(INT_MAX)) {
-            heif_context_add_XMP_metadata(
+        if (!metadata.heifXmp.empty()) {
+            if (metadata.heifXmp.size() > static_cast<size_t>(INT_MAX)) {
+                heif_image_handle_release(encodedHandle);
+                heif_context_free(ctx);
+                return DebugReturnFailure(L"写入 HEIC XMP 元数据", inputPath, outputPath, 111, L"XMP 元数据超过 INT_MAX");
+            }
+
+            err = heif_context_add_XMP_metadata(
                 ctx,
                 encodedHandle,
                 metadata.heifXmp.data(),
                 static_cast<int>(metadata.heifXmp.size())
             );
+
+            if (!HeifErrorOk(err)) {
+                heif_image_handle_release(encodedHandle);
+                heif_context_free(ctx);
+                return DebugReturnHeif(L"写入 HEIC XMP 元数据", inputPath, outputPath, 111, err);
+            }
         }
     }
 
@@ -3029,6 +3781,13 @@ int ConvertToHeicByLibheif(
     if (!HeifErrorOk(err)) {
         DeleteFileW(outputPath.c_str());
         return DebugReturnHeif(L"写入 HEIC 容器", inputPath, outputPath, 111, err);
+    }
+
+    std::wstring pixiPatchDetail;
+
+    if (!PatchHeifFilePixiDepthToThreeChannels(outputPath, pixiPatchDetail)) {
+        DeleteFileW(outputPath.c_str());
+        return DebugReturnFailure(L"修正 HEIC pixi 像素位深属性", inputPath, outputPath, 111, pixiPatchDetail);
     }
 
     return 0;
