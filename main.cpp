@@ -803,7 +803,7 @@ int GetOptimalWorkerCount() {
         physicalCores = 1;
     }
 
-    int count = physicalCores - 2;
+    int count = physicalCores - 3;
 
     if (count < 1) count = 1;
     if (count > 64) count = 64;
@@ -2850,19 +2850,31 @@ enum heif_matrix_coefficients SelectYcbcrMatrixForOutput(
     return static_cast<enum heif_matrix_coefficients>(1);
 }
 
-bool ExtractPngCicpSpec(
+bool ExtractPngMetadataAndCicpSpec(
     const std::wstring& path,
-    HeifNclxSpec& spec
+    ImageMetadata& metadata,
+    HeifNclxSpec& spec,
+    bool& hasCicp
 ) {
+    metadata = ImageMetadata();
     spec = HeifNclxSpec();
+    hasCicp = false;
 
     if (GetExtLower(path) != L".png") {
         return false;
     }
 
-    std::vector<uint8_t> file;
+    HANDLE h = CreateFileW(
+        path.c_str(),
+        GENERIC_READ,
+        FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE,
+        nullptr,
+        OPEN_EXISTING,
+        FILE_ATTRIBUTE_NORMAL,
+        nullptr
+    );
 
-    if (!ReadWholeFileBytes(path, file) || file.size() < 12) {
+    if (h == INVALID_HANDLE_VALUE) {
         return false;
     }
 
@@ -2870,43 +2882,110 @@ bool ExtractPngCicpSpec(
         0x89, 'P', 'N', 'G', '\r', '\n', 0x1A, '\n'
     };
 
-    if (file.size() < sizeof(kPngSignature) ||
-        std::memcmp(file.data(), kPngSignature, sizeof(kPngSignature)) != 0) {
+    uint8_t sig[sizeof(kPngSignature)] = {};
+
+    if (!ReadBytesFromHandle(h, sig, sizeof(sig)) ||
+        std::memcmp(sig, kPngSignature, sizeof(kPngSignature)) != 0) {
+        CloseHandle(h);
         return false;
     }
 
-    size_t p = sizeof(kPngSignature);
+    for (;;) {
+        unsigned char header[8] = {};
 
-    while (p + 12 <= file.size()) {
-        uint32_t length = ReadBE32At(file.data() + p);
-        const uint8_t* type = file.data() + p + 4;
-        size_t payload = p + 8;
-        size_t chunkEnd = payload + static_cast<size_t>(length);
-
-        if (chunkEnd + 4 > file.size() || chunkEnd < payload) {
+        if (!ReadExact(h, header, 8)) {
             break;
         }
 
-        if (std::memcmp(type, "cICP", 4) == 0 && length >= 4) {
-            spec.colorPrimaries = static_cast<enum heif_color_primaries>(file[payload]);
-            spec.transferCharacteristics = static_cast<enum heif_transfer_characteristics>(file[payload + 1]);
-            spec.matrixCoefficients = SelectYcbcrMatrixForOutput(
-                spec.colorPrimaries,
-                static_cast<enum heif_matrix_coefficients>(file[payload + 2])
-            );
-            spec.fullRangeFlag = file[payload + 3] ? 1 : 0;
-            return true;
-        }
+        uint32_t length = ReadBE32At(header);
+        const uint8_t* type = header + 4;
+        bool isCicp = std::memcmp(type, "cICP", 4) == 0;
+        bool isExif = std::memcmp(type, "eXIf", 4) == 0;
+        bool isItxt = std::memcmp(type, "iTXt", 4) == 0;
+        bool readChunk =
+            (isCicp && length >= 4 && !hasCicp) ||
+            (isExif && length > 0 && metadata.heifExif.empty()) ||
+            (isItxt && length > 0 && metadata.heifXmp.empty());
 
-        if (std::memcmp(type, "IEND", 4) == 0) {
+        if (readChunk) {
+            std::vector<uint8_t> chunk;
+
+            if (!ReadVectorFromHandle(h, static_cast<size_t>(length), chunk)) {
+                break;
+            }
+
+            if (isCicp && chunk.size() >= 4 && !hasCicp) {
+                spec.colorPrimaries = static_cast<enum heif_color_primaries>(chunk[0]);
+                spec.transferCharacteristics = static_cast<enum heif_transfer_characteristics>(chunk[1]);
+                spec.matrixCoefficients = SelectYcbcrMatrixForOutput(
+                    spec.colorPrimaries,
+                    static_cast<enum heif_matrix_coefficients>(chunk[2])
+                );
+                spec.fullRangeFlag = chunk[3] ? 1 : 0;
+                hasCicp = true;
+            }
+            else if (isExif && metadata.heifExif.empty()) {
+                metadata.heifExif = chunk;
+                MakeJpegExifPayload(metadata.heifExif, metadata.jpegExifPayload);
+            }
+            else if (isItxt && metadata.heifXmp.empty()) {
+                static const char kXmpKeyword[] = "XML:com.adobe.xmp";
+                size_t chunkSize = chunk.size();
+                size_t keywordEnd = 0;
+
+                while (keywordEnd < chunkSize && chunk[keywordEnd] != 0) {
+                    ++keywordEnd;
+                }
+
+                if (keywordEnd < chunkSize && keywordEnd == sizeof(kXmpKeyword) - 1 &&
+                    std::memcmp(chunk.data(), kXmpKeyword, sizeof(kXmpKeyword) - 1) == 0) {
+                    size_t p = keywordEnd + 1;
+
+                    if (p + 2 <= chunkSize && chunk[p] == 0) {
+                        p += 2;
+
+                        while (p < chunkSize && chunk[p] != 0) {
+                            ++p;
+                        }
+
+                        if (p < chunkSize) {
+                            ++p;
+
+                            while (p < chunkSize && chunk[p] != 0) {
+                                ++p;
+                            }
+
+                            if (p < chunkSize) {
+                                ++p;
+
+                                if (p < chunkSize) {
+                                    metadata.heifXmp.assign(chunk.data() + p, chunk.data() + chunkSize);
+                                    MakeJpegXmpPayload(metadata.heifXmp, metadata.jpegXmpPayload);
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        else if (!SkipBytesInHandle(h, static_cast<uint64_t>(length))) {
             break;
         }
 
-        p = chunkEnd + 4;
+        if (!SkipBytesInHandle(h, 4)) {
+            break;
+        }
+
+        if (std::memcmp(type, "IEND", 4) == 0 ||
+            (hasCicp && !metadata.heifExif.empty() && !metadata.heifXmp.empty())) {
+            break;
+        }
     }
 
-    return false;
+    CloseHandle(h);
+    return hasCicp || metadata.HasHeifMetadata() || metadata.HasJpegMetadata();
 }
+
 
 bool MakeHeifNclxSpecFromIcc(
     const std::vector<uint8_t>& icc,
@@ -2934,21 +3013,165 @@ bool MakeHeifNclxSpecFromIcc(
     return true;
 }
 
-HeifNclxSpec MakeHeifNclxSpecFromSource(
-    const std::wstring& inputPath,
-    const std::vector<uint8_t>& icc
+
+bool ExtractHeifMetadataAndNclxSpec(
+    const std::wstring& path,
+    ImageMetadata& metadata,
+    HeifNclxSpec& spec,
+    bool& hasNclx
 ) {
-    HeifNclxSpec spec = {};
+    metadata = ImageMetadata();
+    spec = HeifNclxSpec();
+    hasNclx = false;
 
-    if (ExtractPngCicpSpec(inputPath, spec)) {
-        return spec;
+    std::wstring ext = GetExtLower(path);
+
+    if (ext != L".heic" && ext != L".heif") {
+        return false;
     }
 
-    if (MakeHeifNclxSpecFromIcc(icc, spec)) {
-        return spec;
+    std::vector<uint8_t> file;
+
+    if (!ReadWholeFileBytes(path, file) || file.empty()) {
+        return false;
     }
 
-    return MakeFallbackHeifNclxSpec();
+    struct heif_context* ctx = heif_context_alloc();
+
+    if (!ctx) {
+        return false;
+    }
+
+    struct heif_error err = heif_context_read_from_memory_without_copy(
+        ctx,
+        file.data(),
+        file.size(),
+        nullptr
+    );
+
+    if (err.code != heif_error_Ok) {
+        heif_context_free(ctx);
+        return false;
+    }
+
+    struct heif_image_handle* handle = nullptr;
+    err = heif_context_get_primary_image_handle(ctx, &handle);
+
+    if (err.code != heif_error_Ok || !handle) {
+        heif_context_free(ctx);
+        return false;
+    }
+
+#if LIBHEIF_HAVE_VERSION(1, 4, 0)
+    struct heif_color_profile_nclx* sourceNclx = nullptr;
+    err = heif_image_handle_get_nclx_color_profile(handle, &sourceNclx);
+
+    if (err.code == heif_error_Ok && sourceNclx) {
+        spec.colorPrimaries = sourceNclx->color_primaries;
+        spec.transferCharacteristics = sourceNclx->transfer_characteristics;
+        spec.matrixCoefficients = SelectYcbcrMatrixForOutput(
+            spec.colorPrimaries,
+            sourceNclx->matrix_coefficients
+        );
+        spec.fullRangeFlag = sourceNclx->full_range_flag ? 1 : 0;
+        hasNclx = true;
+        heif_nclx_color_profile_free(sourceNclx);
+    }
+#endif
+
+    int count = heif_image_handle_get_number_of_metadata_blocks(handle, nullptr);
+
+    if (count > 0) {
+        std::vector<heif_item_id> ids(static_cast<size_t>(count));
+        int actual = heif_image_handle_get_list_of_metadata_block_IDs(
+            handle,
+            nullptr,
+            ids.data(),
+            count
+        );
+
+        for (int i = 0; i < actual; ++i) {
+            const char* type = heif_image_handle_get_metadata_type(handle, ids[i]);
+            const char* contentType = heif_image_handle_get_metadata_content_type(handle, ids[i]);
+            size_t size = heif_image_handle_get_metadata_size(handle, ids[i]);
+
+            if (!type || size == 0 || size > static_cast<size_t>(INT_MAX)) {
+                continue;
+            }
+
+            std::vector<uint8_t> raw(size);
+            err = heif_image_handle_get_metadata(handle, ids[i], raw.data());
+
+            if (err.code != heif_error_Ok) {
+                continue;
+            }
+
+            if (std::strcmp(type, "Exif") == 0) {
+                std::vector<uint8_t> tiff;
+
+                if (metadata.heifExif.empty() && ExtractTiffFromHeifExif(raw, tiff)) {
+                    metadata.heifExif = tiff;
+                    MakeJpegExifPayload(tiff, metadata.jpegExifPayload);
+                }
+            }
+            else if (contentType && std::strcmp(contentType, "application/rdf+xml") == 0) {
+                if (metadata.heifXmp.empty()) {
+                    metadata.heifXmp = raw;
+                    MakeJpegXmpPayload(raw, metadata.jpegXmpPayload);
+                }
+            }
+        }
+    }
+
+    heif_image_handle_release(handle);
+    heif_context_free(ctx);
+
+    return hasNclx || metadata.HasHeifMetadata() || metadata.HasJpegMetadata();
+}
+
+struct SourceImageInfo {
+    ImageMetadata metadata;
+    HeifNclxSpec nclxSpec;
+    bool hasNclxSpec = false;
+    std::vector<uint8_t> icc;
+};
+
+void ExtractSourceImageInfo(
+    IWICImagingFactory* factory,
+    IWICBitmapFrameDecode* frame,
+    const std::wstring& inputPath,
+    SourceImageInfo& info
+) {
+    info = SourceImageInfo();
+
+    if (factory && frame) {
+        ExtractIccProfile(factory, frame, info.icc);
+    }
+
+    std::wstring ext = GetExtLower(inputPath);
+
+    if (ext == L".png") {
+        bool hasPngCicp = false;
+        ExtractPngMetadataAndCicpSpec(inputPath, info.metadata, info.nclxSpec, hasPngCicp);
+        info.hasNclxSpec = hasPngCicp;
+    }
+    else if (ext == L".heic" || ext == L".heif") {
+        bool hasHeifNclx = false;
+        ExtractHeifMetadataAndNclxSpec(inputPath, info.metadata, info.nclxSpec, hasHeifNclx);
+        info.hasNclxSpec = hasHeifNclx;
+    }
+    else {
+        ExtractPortableMetadata(inputPath, info.metadata);
+    }
+
+    if (!info.hasNclxSpec && MakeHeifNclxSpecFromIcc(info.icc, info.nclxSpec)) {
+        info.hasNclxSpec = true;
+    }
+
+    if (!info.hasNclxSpec) {
+        info.nclxSpec = MakeFallbackHeifNclxSpec();
+        info.hasNclxSpec = true;
+    }
 }
 
 struct heif_error CreateHeifNclxColorProfile(
@@ -3351,74 +3574,21 @@ bool PatchHeifPixiDepthToThreeChannels(std::vector<uint8_t>& fileBytes, std::wst
     return true;
 }
 
-bool PatchHeifFilePixiDepthToThreeChannels(const std::wstring& path, std::wstring& detail) {
-    detail.clear();
 
-    std::vector<uint8_t> fileBytes;
-
-    if (!ReadWholeFileBytes(path, fileBytes)) {
-        detail = L"读取 HEIC 文件失败";
-        return false;
-    }
-
-    if (fileBytes.size() < 32) {
-        detail = L"HEIC 文件过短";
-        return false;
-    }
-
-    if (!PatchHeifPixiDepthToThreeChannels(fileBytes, detail)) {
-        return false;
-    }
-
-    if (!WriteWholeFileBytes(path, fileBytes)) {
-        detail = L"写回 HEIC 文件失败";
-        return false;
-    }
-
-    return true;
-}
-
-struct HeifHandleFileWriter {
-    HANDLE file = INVALID_HANDLE_VALUE;
+struct HeifMemoryWriter {
+    std::vector<uint8_t>* bytes = nullptr;
 };
 
-static struct heif_error HeifWriteCallback(
-    struct heif_context*,
-    const void* data,
-    size_t size,
-    void* userdata
-) {
-    HeifHandleFileWriter* state = reinterpret_cast<HeifHandleFileWriter*>(userdata);
+static struct heif_error MakeHeifWriterError(const char* message) {
+    struct heif_error e = {
+        heif_error_Encoding_error,
+        heif_suberror_Unspecified,
+        message ? message : "writer error"
+    };
+    return e;
+}
 
-    if (!state || state->file == INVALID_HANDLE_VALUE) {
-        struct heif_error e = {
-            heif_error_Encoding_error,
-            heif_suberror_Unspecified,
-            "invalid writer state"
-        };
-        return e;
-    }
-
-    const uint8_t* p = static_cast<const uint8_t*>(data);
-    size_t remaining = size;
-
-    while (remaining > 0) {
-        DWORD chunk = remaining > 0x7ffff000u ? 0x7ffff000u : static_cast<DWORD>(remaining);
-        DWORD written = 0;
-
-        if (!WriteFile(state->file, p, chunk, &written, nullptr) || written != chunk) {
-            struct heif_error e = {
-                heif_error_Encoding_error,
-                heif_suberror_Unspecified,
-                "WriteFile failed"
-            };
-            return e;
-        }
-
-        p += written;
-        remaining -= written;
-    }
-
+static struct heif_error MakeHeifWriterOk() {
     struct heif_error ok = {
         heif_error_Ok,
         heif_suberror_Unspecified,
@@ -3426,6 +3596,40 @@ static struct heif_error HeifWriteCallback(
     };
     return ok;
 }
+
+static struct heif_error HeifMemoryWriteCallback(
+    struct heif_context*,
+    const void* data,
+    size_t size,
+    void* userdata
+) {
+    HeifMemoryWriter* state = reinterpret_cast<HeifMemoryWriter*>(userdata);
+
+    if (!state || !state->bytes || (size > 0 && !data)) {
+        return MakeHeifWriterError("invalid memory writer state");
+    }
+
+    if (size == 0) {
+        return MakeHeifWriterOk();
+    }
+
+    const uint8_t* p = static_cast<const uint8_t*>(data);
+    const size_t maxSize = static_cast<size_t>(-1);
+
+    if (size > maxSize - state->bytes->size()) {
+        return MakeHeifWriterError("memory writer size overflow");
+    }
+
+    try {
+        state->bytes->insert(state->bytes->end(), p, p + size);
+    }
+    catch (...) {
+        return MakeHeifWriterError("memory writer allocation failed");
+    }
+
+    return MakeHeifWriterOk();
+}
+
 
 int ConvertToHeicByLibheif(
     IWICImagingFactory* factory,
@@ -3500,44 +3704,20 @@ int ConvertToHeicByLibheif(
     const size_t maxSize = static_cast<size_t>(-1);
 
     if (static_cast<size_t>(width) > maxSize / 3u) {
-        return DebugReturnFailure(L"计算像素缓冲大小", inputPath, outputPath, 120, L"stride 溢出");
+        return DebugReturnFailure(L"计算像素行大小", inputPath, outputPath, 120, L"stride 溢出");
     }
 
     const size_t strideSize = static_cast<size_t>(width) * 3u;
 
-    if (height != 0 && strideSize > maxSize / static_cast<size_t>(height)) {
-        return DebugReturnFailure(L"计算像素缓冲大小", inputPath, outputPath, 120, L"像素缓冲大小溢出");
+    if (strideSize > static_cast<size_t>(UINT_MAX)) {
+        return DebugReturnFailure(L"检查 WIC CopyPixels 参数", inputPath, outputPath, 120, L"stride 超过 UINT_MAX");
     }
 
-    const size_t imageBytesSize = strideSize * static_cast<size_t>(height);
+    SourceImageInfo sourceInfo;
+    ExtractSourceImageInfo(factory, frameDecode.Get(), inputPath, sourceInfo);
 
-    if (strideSize > static_cast<size_t>(UINT_MAX) || imageBytesSize > static_cast<size_t>(UINT_MAX)) {
-        return DebugReturnFailure(L"检查 WIC CopyPixels 参数", inputPath, outputPath, 120, L"stride 或 imageBytes 超过 UINT_MAX");
-    }
-
-    const UINT stride = static_cast<UINT>(strideSize);
-    const UINT imageBytes = static_cast<UINT>(imageBytesSize);
-
-    std::vector<uint8_t> pixels;
-
-    try {
-        pixels.resize(imageBytesSize);
-    }
-    catch (...) {
-        return DebugReturnFailure(L"分配像素缓冲", inputPath, outputPath, 120, L"std::vector 分配失败");
-    }
-
-    hr = converter->CopyPixels(nullptr, stride, imageBytes, pixels.data());
-
-    if (FAILED(hr)) return DebugReturnHResult(L"WIC 像素转换或写入", inputPath, outputPath, 109, hr);
-
-    std::vector<uint8_t> icc;
-    ExtractIccProfile(factory, frameDecode.Get(), icc);
-
-    HeifNclxSpec colorSpec = MakeHeifNclxSpecFromSource(inputPath, icc);
-
-    ImageMetadata metadata;
-    ExtractPortableMetadata(inputPath, metadata);
+    ImageMetadata metadata = std::move(sourceInfo.metadata);
+    HeifNclxSpec colorSpec = sourceInfo.nclxSpec;
 
     if (IsCancelRequested(cancelEvent)) {
         return 130;
@@ -3619,12 +3799,36 @@ int ConvertToHeicByLibheif(
         return DebugReturnFailure(L"获取 HEIF RGB 图像平面", inputPath, outputPath, 121, L"heif_image_get_plane 返回无效平面或 stride 不足");
     }
 
-    for (UINT y = 0; y < height; ++y) {
-        memcpy(
-            dst + static_cast<size_t>(y) * heifStride,
-            pixels.data() + static_cast<size_t>(y) * stride,
-            stride
-        );
+    const size_t heifStrideSize = static_cast<size_t>(heifStride);
+
+    if (height != 0 && heifStrideSize > maxSize / static_cast<size_t>(height)) {
+        heif_image_release(image);
+        heif_encoder_release(encoder);
+        heif_context_free(ctx);
+        return DebugReturnFailure(L"计算 HEIF RGB 图像平面大小", inputPath, outputPath, 120, L"HEIF 平面大小溢出");
+    }
+
+    const size_t heifBufferSize = heifStrideSize * static_cast<size_t>(height);
+
+    if (heifStrideSize > static_cast<size_t>(UINT_MAX) || heifBufferSize > static_cast<size_t>(UINT_MAX)) {
+        heif_image_release(image);
+        heif_encoder_release(encoder);
+        heif_context_free(ctx);
+        return DebugReturnFailure(L"检查 WIC CopyPixels 参数", inputPath, outputPath, 120, L"HEIF stride 或平面大小超过 UINT_MAX");
+    }
+
+    hr = converter->CopyPixels(
+        nullptr,
+        static_cast<UINT>(heifStrideSize),
+        static_cast<UINT>(heifBufferSize),
+        dst
+    );
+
+    if (FAILED(hr)) {
+        heif_image_release(image);
+        heif_encoder_release(encoder);
+        heif_context_free(ctx);
+        return DebugReturnHResult(L"WIC 像素转换或写入 HEIF 平面", inputPath, outputPath, 109, hr);
     }
 
     struct heif_color_profile_nclx* nclxProfile = nullptr;
@@ -3750,44 +3954,42 @@ int ConvertToHeicByLibheif(
         return 130;
     }
 
-    HANDLE file = CreateFileW(
-        outputPath.c_str(),
-        GENERIC_WRITE,
-        0,
-        nullptr,
-        CREATE_ALWAYS,
-        FILE_ATTRIBUTE_NORMAL,
-        nullptr
-    );
+    std::vector<uint8_t> heicBytes;
 
-    if (file == INVALID_HANDLE_VALUE) {
-        DWORD fileError = GetLastError();
-        heif_context_free(ctx);
-        return DebugReturnWin32(L"创建 HEIC 输出文件", inputPath, outputPath, 104, fileError);
+    try {
+        heicBytes.reserve(1024 * 1024);
+    }
+    catch (...) {
     }
 
-    HeifHandleFileWriter writerState;
-    writerState.file = file;
+    HeifMemoryWriter writerState;
+    writerState.bytes = &heicBytes;
 
     struct heif_writer writer = {};
     writer.writer_api_version = 1;
-    writer.write = HeifWriteCallback;
+    writer.write = HeifMemoryWriteCallback;
 
     err = heif_context_write(ctx, &writer, &writerState);
 
-    CloseHandle(file);
     heif_context_free(ctx);
 
     if (!HeifErrorOk(err)) {
-        DeleteFileW(outputPath.c_str());
-        return DebugReturnHeif(L"写入 HEIC 容器", inputPath, outputPath, 111, err);
+        return DebugReturnHeif(L"写入 HEIC 容器到内存", inputPath, outputPath, 111, err);
+    }
+
+    if (heicBytes.size() < 32) {
+        return DebugReturnFailure(L"写入 HEIC 容器到内存", inputPath, outputPath, 111, L"HEIC 内存输出过短");
     }
 
     std::wstring pixiPatchDetail;
 
-    if (!PatchHeifFilePixiDepthToThreeChannels(outputPath, pixiPatchDetail)) {
-        DeleteFileW(outputPath.c_str());
+    if (!PatchHeifPixiDepthToThreeChannels(heicBytes, pixiPatchDetail)) {
         return DebugReturnFailure(L"修正 HEIC pixi 像素位深属性", inputPath, outputPath, 111, pixiPatchDetail);
+    }
+
+    if (!WriteWholeFileBytes(outputPath, heicBytes)) {
+        DeleteFileW(outputPath.c_str());
+        return DebugReturnFailure(L"写入 HEIC 输出文件", inputPath, outputPath, 111, L"写入修正后的 HEIC 内存数据失败");
     }
 
     return 0;
